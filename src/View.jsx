@@ -364,6 +364,7 @@ export default function View(v) {
           <div style={{"maxWidth": "var(--max)", "margin": "0 auto", "padding": "0 var(--gutter)"}}></div>
           <div data-bb="bbStage" style={{"position": "relative", "height": v.bbStageH}}>
             <div style={{"position": v.bbSticky, "top": "0", "height": v.bbInnerH, "overflow": "hidden", "display": "grid", "placeItems": "center", "gap": v.bbGap, "padding": v.bbPad}}>
+              <canvas data-bb="bbGlobe" aria-hidden="true" style={{"position": "absolute", "inset": "0", "width": "100%", "height": "100%", "pointerEvents": "none", "display": v.bbGlobeDisp}}></canvas>
               <h2 data-bb="bbHead" data-split="" aria-label={v.H?.beatbox?.text} style={{"position": v.bbHeadPos, "left": "0", "right": "0", "top": v.bbHeadTop, "transform": v.bbHeadTf, "margin": "0", "padding": "0 var(--gutter)", "textAlign": "center", "fontFamily": "var(--f-display)", "fontWeight": "900", "fontSize": "clamp(40px,10.5vw,200px)", "lineHeight": ".86", "letterSpacing": "-.045em", "textTransform": "uppercase", "textShadow": "var(--rgb)"}}>
                 {(v.H?.beatbox?.words || []).map((w, $index) => (
                   <React.Fragment key={$index}>

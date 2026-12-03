@@ -133,7 +133,7 @@ export const site = {
     text: 'Let’s go there — together.',
   },
   footer: {
-    note: 'While he performs at massive underground music festivals and clubs, Benjamin is widely recognized in the digital space for creative cross-genre collaborations. He regularly interacts with well-known content creators, indie musicians, and hip-hop artists across India. For instance, he participated in projects like Desibels, which brings together the different elements of Indian music, pairing his cutting-edge beatboxing and electronic DJing alongside traditional classical artists (like Carnatic mridangam players) and B-boys to bridge old-school rhythms with modern hip-hop culture',
+    note: 'While he performs at major underground music festivals and venues, Benjamin Is widely known online for his artistic blend of different types of music in collaborations. He’s pretty active in connecting with well-known content creators, indie musicians, and hip-hop artists across India. A good example is when he joined Desibels, a project that unites several branches of Indian music through which he brought his innovative beatboxing and electronic DJing alongside the work of classical artists (such as Carnatic mridangam players) and B-boys to bridge old-school rhythms with modern hip-hop culture.',
     from: '', // optional signature under the note
     copyright: '© 2026 Benjamin Solomon',
   },

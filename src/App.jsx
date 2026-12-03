@@ -1,6 +1,7 @@
 // Site logic — ported 1:1 from "Benji Beats.dc.html". Content lives in SITE below.
 import React from 'react';
 import View from './View.jsx';
+import { COAST, LAND, INDIA } from './data/land.js';
 
 const DCLogic = React.Component;
 
@@ -178,7 +179,7 @@ const SITE = {
   },
   footer: {
     noteLabel: 'Beyond the stage',
-    note: 'While he performs at massive underground music festivals and clubs, Benjamin is widely recognized in the digital space for creative cross-genre collaborations. He regularly interacts with well-known content creators, indie musicians, and hip-hop artists across India. For instance, he participated in projects like Desibels, which brings together the different elements of Indian music, pairing his cutting-edge beatboxing and electronic DJing alongside traditional classical artists (like Carnatic mridangam players) and B-boys to bridge old-school rhythms with modern hip-hop culture',
+    note: 'While he performs at major underground music festivals and venues, Benjamin Is widely known online for his artistic blend of different types of music in collaborations. He’s pretty active in connecting with well-known content creators, indie musicians, and hip-hop artists across India. A good example is when he joined Desibels, a project that unites several branches of Indian music through which he brought his innovative beatboxing and electronic DJing alongside the work of classical artists (such as Carnatic mridangam players) and B-boys to bridge old-school rhythms with modern hip-hop culture.',
     from: '', // optional signature line under the note
     copyright: '\u00A9 2026 Benjamin Solomon',
   },
@@ -805,12 +806,85 @@ class Component extends DCLogic {
         cleanups.push(() => { o.v = n; set(); });
       });
 
-      const stage = this.$('bbStage'), card = this.$('bbCard'), head = this.$('bbHead');
-      if (stage && card && !R && !mobile) {
-        g.timeline({ scrollTrigger: { trigger: stage, start: 'top top', end: 'bottom bottom', scrub: M.scrub } })
-          .fromTo(card, { scale: mobile ? 0.55 : 0.34 }, { scale: 1, ease: 'power2.inOut' }, 0)
-          .fromTo(card.querySelector('img'), { scale: 1.35 }, { scale: 1, ease: 'power2.inOut' }, 0)
-          .fromTo(head, { scale: 1, opacity: 1 }, { scale: 0.84, opacity: 0.08, ease: 'none' }, 0);
+      // ── BEATBOX: globe zoom. Dotted Earth spins Bangalore to the front, camera dives into the pin, video opens out of it.
+      const stage = this.$('bbStage'), card = this.$('bbCard'), head = this.$('bbHead'), globe = this.$('bbGlobe');
+      if (stage && card && globe && !R && !mobile) {
+        const ctx = globe.getContext('2d'), css = getComputedStyle(document.documentElement);
+        const PAPER = css.getPropertyValue('--paper').trim() || '#F2F2F2', SIG = css.getPropertyValue('--signal-hot').trim() || '#FF4128';
+        const MONO = css.getPropertyValue('--f-mono').trim() || 'monospace';
+        const rad = Math.PI / 180, HOME = { lat: 12.97, lon: 77.59 }, clamp01 = x => Math.max(0, Math.min(1, x));
+        const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+        const toXYZ = (lat, lon) => [Math.cos(lat * rad) * Math.sin(lon * rad), Math.sin(lat * rad), Math.cos(lat * rad) * Math.cos(lon * rad)];
+        const hx = toXYZ(HOME.lat, HOME.lon);
+        const pts = []; // land-only dots (Natural Earth); dots near home glow
+        for (let i = 0; i < LAND.length; i += 2) {
+          const pt = toXYZ(LAND[i + 1], LAND[i]);
+          pts.push({ p: pt, hot: pt[0] * hx[0] + pt[1] * hx[1] + pt[2] * hx[2] > Math.cos(11 * rad) });
+        }
+        const coast = COAST.map(r => { const l = []; for (let i = 0; i < r.length; i += 2) l.push(toXYZ(r[i + 1], r[i])); return l; });
+        const india = INDIA.map(r => { const l = []; for (let i = 0; i < r.length; i += 2) l.push(toXYZ(r[i + 1], r[i])); return l; });
+        const grat = []; // graticule polylines every 30°
+        for (let la = -60; la <= 60; la += 30) { const l = []; for (let lo = 0; lo <= 360; lo += 6) l.push(toXYZ(la, lo)); grat.push(l); }
+        for (let lo = 0; lo < 360; lo += 30) { const l = []; for (let la = -90; la <= 90; la += 6) l.push(toXYZ(la, lo)); grat.push(l); }
+        const p = { v: 0 }; let W = 0, H = 0, dpr = 1, tick = 0;
+        const draw = () => {
+          const e = p.v, cx = W / 2, cy = H / 2;
+          const spin = ease(clamp01(e / 0.5)), dive = ease(clamp01((e - 0.32) / 0.5));
+          const yaw = -(HOME.lon - 150 * (1 - spin)) * rad, pitch = (HOME.lat + 18 * (1 - spin)) * rad;
+          const R = Math.min(W, H) * 0.34 * Math.pow(16, dive), fade = 1 - clamp01((e - 0.7) / 0.16);
+          const cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+          const proj = ([x, y, z]) => { const x1 = x * cyw + z * syw, z1 = -x * syw + z * cyw; return [cx + x1 * R, cy - (y * cp - z1 * sp) * R, y * sp + z1 * cp]; };
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, W, H);
+          if (fade <= 0) return;
+          ctx.globalAlpha = fade;
+          if (R < Math.max(W, H) * 1.5) { // atmosphere rim
+            const halo = ctx.createRadialGradient(cx, cy, R * 0.92, cx, cy, R * 1.25);
+            halo.addColorStop(0, 'rgba(225,48,28,.18)'); halo.addColorStop(1, 'rgba(225,48,28,0)');
+            ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(cx, cy, R * 1.25, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = 'rgba(242,242,242,.22)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+          }
+          const lines = (ls, close) => ls.forEach(l => { ctx.beginPath(); let on = false; l.forEach(pt => { const [x, y, z] = proj(pt); if (z > 0) { on ? ctx.lineTo(x, y) : ctx.moveTo(x, y); on = true; } else on = false; }); if (close && on) { const [x, y, z] = proj(l[0]); if (z > 0) ctx.lineTo(x, y); } ctx.stroke(); });
+          ctx.strokeStyle = 'rgba(242,242,242,.07)'; ctx.lineWidth = 1; lines(grat);
+          ctx.strokeStyle = 'rgba(242,242,242,.55)'; ctx.lineWidth = Math.min(2, 0.8 + dive); ctx.lineJoin = 'round'; lines(coast, true);
+          const ib = clamp01((e - 0.12) / 0.2); // India border draws in as it turns to face us
+          if (ib > 0) {
+            ctx.globalAlpha = fade * ib * 0.14; ctx.fillStyle = SIG;
+            india.forEach(l => { ctx.beginPath(); let n = 0; l.forEach(pt => { const [x, y, z] = proj(pt); if (z > 0) { n++ ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } }); if (n > 2) ctx.fill(); });
+            ctx.globalAlpha = fade * ib; ctx.strokeStyle = SIG; ctx.lineWidth = Math.min(2.6, 1.2 + dive * 1.4); lines(india, true);
+            ctx.globalAlpha = fade;
+          }
+          const ds = Math.max(0.8, R / 260);
+          pts.forEach(({ p: pt, hot }) => {
+            const [x, y, z] = proj(pt);
+            if (z <= 0 || x < -20 || y < -20 || x > W + 20 || y > H + 20) return;
+            ctx.fillStyle = hot ? SIG : PAPER; ctx.globalAlpha = fade * (hot ? 0.95 : 0.2 + z * 0.5);
+            ctx.beginPath(); ctx.arc(x, y, (hot ? 1.7 : 1.1) * ds * (0.6 + z * 0.4), 0, Math.PI * 2); ctx.fill();
+          });
+          const [px, py, pz] = proj(hx); // home pin + pulse + label
+          if (pz > 0) {
+            const pulse = (tick % 1.6) / 1.6, lab = 1 - clamp01((e - 0.4) / 0.12);
+            ctx.globalAlpha = fade * (1 - pulse); ctx.strokeStyle = SIG; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.arc(px, py, 6 + pulse * 26, 0, Math.PI * 2); ctx.stroke();
+            ctx.globalAlpha = fade; ctx.fillStyle = SIG; ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill();
+            if (lab > 0) {
+              ctx.globalAlpha = fade * lab * clamp01(spin * 3 - 1.5); ctx.fillStyle = PAPER; ctx.font = `11px ${MONO}`;
+              ctx.fillText('BANGALORE · 12.97°N 77.59°E', px + 16, py - 12);
+            }
+          }
+          ctx.globalAlpha = 1;
+        };
+        const size = () => { dpr = Math.min(2, window.devicePixelRatio || 1); W = globe.clientWidth; H = globe.clientHeight; globe.width = W * dpr; globe.height = H * dpr; draw(); };
+        const pulseT = (t, dt) => { tick += dt / 1000; draw(); };
+        size();
+        window.addEventListener('resize', size);
+        g.timeline({ scrollTrigger: { trigger: stage, start: 'top top', end: 'bottom bottom', scrub: M.scrub,
+          onToggle: s => s.isActive ? g.ticker.add(pulseT) : g.ticker.remove(pulseT) } })
+          .fromTo(p, { v: 0 }, { v: 1, ease: 'none', duration: 1, onUpdate: draw }, 0)
+          .fromTo(head, { scale: 1, opacity: 1 }, { scale: 0.84, opacity: 0, ease: 'none', duration: 0.42 }, 0)
+          .fromTo(card, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, ease: 'power2.out', duration: 0.36 }, 0.64)
+          .fromTo(card.querySelector('img'), { scale: 1.35 }, { scale: 1, ease: 'power2.out', duration: 0.36 }, 0.64);
+        cleanups.push(() => { window.removeEventListener('resize', size); g.ticker.remove(pulseT); });
       }
 
       q('ol').forEach(list => {
@@ -1765,7 +1839,7 @@ class Component extends DCLogic {
       heroH: S.reduced ? '100vh' : (S.mobile ? '220vh' : '360vh'),
       aboutPull: S.reduced ? '0px' : (S.mobile ? '-55vh' : '-70vh'), // About rises over the last part of the eye zoom — no blank gap
       // mobile = "lite": no pinning, sections flow normally with simple fades
-      bbStageH: (S.reduced || S.mobile) ? 'auto' : '230vh',
+      bbStageH: (S.reduced || S.mobile) ? 'auto' : '320vh', bbGlobeDisp: (S.reduced || S.mobile) ? 'none' : 'block',
       bbSticky: (S.reduced || S.mobile) ? 'relative' : 'sticky',
       bbInnerH: S.mobile ? 'auto' : '100svh',
       bbGap: S.mobile ? '28px' : '0px', bbPad: S.mobile ? '40px 0 0' : '0px',
