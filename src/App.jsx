@@ -29,7 +29,10 @@ const SITE = {
     video: '', // e.g. '/video/hero.mp4' — replaces the image when set
     scrollLabel: 'Scroll',
     // Scroll-through portal: the camera flies into this letter's hole and his picture opens up inside it
-    portal: { line: 1, char: 3, image: IMG + 'benji-portrait.jpg', pos: '50% 100%', bg: '#FFFFFF', ratio: 1, eye: [0.727, 0.385], eyeZoom: 7 }, // eye = his iris as a fraction of the photo; the camera dives into it, then fades to black into About // portrait sits on pure white; the portal fills with the same white so the edges disappear // line 1 = SOLOMON, char 3 = its second O
+    portal: { line: 1, char: 3, image: IMG + 'benji-portrait.jpg', pos: '50% 100%', bg: '#FFFFFF', ratio: 1, eye: [0.727, 0.385], eyeZoom: 4.5 }, // eye = his iris as a fraction of the photo; the camera dives into it, then fades to black into About // portrait sits on pure white; the portal fills with the same white so the edges disappear // line 1 = SOLOMON, char 3 = its second O
+    // Loader dot matrix: at 100% his portrait slowly forms in LED dots (formSecs), holds (hold), shatters and falls; the site
+    // reveals revealAfter seconds into the fall. Faint dots (drift, driftAlpha) then keep falling behind the page. null = off.
+    dots: { image: IMG + 'benji-portrait.jpg', formSecs: 2.4, hold: 0.5, revealAfter: 0.6, drift: 220, driftAlpha: 0.16 },
   },
   about: {
     heading: 'Live, loud, limitless',
@@ -182,6 +185,7 @@ const SITE = {
     note: 'While he performs at major underground music festivals and venues, Benjamin Is widely known online for his artistic blend of different types of music in collaborations. He’s pretty active in connecting with well-known content creators, indie musicians, and hip-hop artists across India. A good example is when he joined Desibels, a project that unites several branches of Indian music through which he brought his innovative beatboxing and electronic DJing alongside the work of classical artists (such as Carnatic mridangam players) and B-boys to bridge old-school rhythms with modern hip-hop culture.',
     from: '', // optional signature line under the note
     copyright: '\u00A9 2026 Benjamin Solomon',
+    credit: { label: 'Built by', name: 'RIPJRY', href: 'https://www.instagram.com/ripjry/' }, // site credit, links to Instagram
   },
 };
 
@@ -321,7 +325,7 @@ class Component extends DCLogic {
     const root = this.rootRef.current; if (!root) return;
     const v = this.restRgb();
     root.style.setProperty('--rgb', v);
-    if (this.introDone) this.$$('char').forEach(c => { c.style.textShadow = v; });
+    if (this.introDone) this.$$('char').forEach(c => { if (c.dataset.rgb !== undefined) c.dataset.rgb = v; else c.style.textShadow = v; }); // the growing portal O keeps its shadow off (restored on scroll back)
   }
 
   componentDidMount() {
@@ -423,6 +427,8 @@ class Component extends DCLogic {
     clearTimeout(this.burstT); clearTimeout(this.sayT); clearInterval(this.shoutT);
     this.audio && this.audio.pause();
     this.tick && window.gsap && window.gsap.ticker.remove(this.tick);
+    this.dotsTick && window.gsap && window.gsap.ticker.remove(this.dotsTick);
+    this.onDotsResize && window.removeEventListener('resize', this.onDotsResize);
     this.lenis && this.lenis.destroy();
     this.ctx && this.ctx.revert();
     this.secCtx && this.secCtx.revert();
@@ -469,6 +475,7 @@ class Component extends DCLogic {
     this.setupGL();
     this.setupWave();
     this.setupAmbient();
+    this.setupDots();
     this.setupChrome();
     this.setupCursor();
     this.setupFxHover();
@@ -575,11 +582,18 @@ class Component extends DCLogic {
       g.to(prog, { v: 100, duration: 0.3, ease: 'power1.out', onUpdate: upd, onComplete: () => {
         clearInterval(trot); if (run) run.src = fr.smile;
         // the loader's name flies into the hero title's exact spot, then hands over to the real letters
-        const chars = this.$$('char');
-        const x = g.timeline({ delay: 0.15, onComplete: () => { g.set(chars, { opacity: 1 }); el.style.display = 'none'; if (clone) clone.remove(); done(); } });
-        x.to(this.$('loadMeta'), { opacity: 0, duration: 0.35, ease: 'power1.out' }, 0.25);
-        if (clone) x.to(clone, { x: 0, y: 0, scale: 1, force3D: false, duration: 1.2, ease: 'expo.inOut' }, 0.1);
-        x.to(this.$('loadBg'), { opacity: 0, duration: 1, ease: 'power2.inOut' }, 0.45);
+        const reveal = dots => {
+          const chars = this.$$('char');
+          const x = g.timeline({ delay: dots ? 0 : 0.15, onComplete: () => { g.set(chars, { opacity: 1 }); el.style.display = 'none'; if (clone) clone.remove(); done(); } });
+          x.to(this.$('loadMeta'), { opacity: 0, duration: 0.35, ease: 'power1.out' }, 0.25);
+          if (clone && dots) x.to(clone, { opacity: 1, duration: 0.4, ease: 'power1.out' }, 0);
+          if (clone) x.to(clone, { x: 0, y: 0, scale: 1, force3D: false, duration: 1.2, ease: 'expo.inOut' }, 0.1);
+          x.to(this.$('loadBg'), { opacity: 0, duration: 1, ease: 'power2.inOut' }, 0.45);
+        };
+        if (!this.playDots) return reveal(false);
+        // at 100%: name + counter step aside, the dot-matrix portrait forms, shatters, and the reveal starts as it falls
+        g.to([this.$('loadMeta'), clone].filter(Boolean), { opacity: 0, duration: 0.4, ease: 'power1.out' });
+        this.playDots(() => reveal(true));
       } });
     });
   }
@@ -611,7 +625,7 @@ class Component extends DCLogic {
       stack.push(i + 1, i - 1, i + W0, i - W0);
     }
     const mc = document.createElement('canvas'); mc.width = W0; mc.height = H0;
-    const mx = mc.getContext('2d'), md = mx.createImageData(W0, H0), grow = Math.max(1, Math.round(fs * 0.012));
+    const mx = mc.getContext('2d'), md = mx.createImageData(W0, H0), grow = Math.max(2, Math.round(fs * 0.03)); // reach under the O's ink so no dark ring shows inside the counter
     for (let py = 0; py < H0; py++) for (let px = 0; px < W0; px++) {
       if (!fill[py * W0 + px]) continue;
       for (let dy = -grow; dy <= grow; dy++) for (let dx = -grow; dx <= grow; dx++) { const q = ((py + dy) * W0 + px + dx) * 4; if (q >= 0 && q < md.data.length) md.data[q + 3] = 255; }
@@ -622,7 +636,7 @@ class Component extends DCLogic {
     const cx = ox + gx - pad, cy = oy + gy - pad, W = screen.clientWidth, H = screen.clientHeight;
     const cover = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) * 1.05;
     this.oGeo = { cx, cy, rx, ry, cover, gx, gy, w: W0, h: H0, mask: hasMask ? mc.toDataURL() : null };
-    if (!hasMask) { const e = document.createElement('canvas'); e.width = W0; e.height = H0; const ex = e.getContext('2d'); ex.beginPath(); ex.ellipse(gx, gy, rx, ry, 0, 0, Math.PI * 2); ex.fill(); this.oGeo.mask = e.toDataURL(); }
+    if (!hasMask) { const e = document.createElement('canvas'); e.width = W0; e.height = H0; const ex = e.getContext('2d'); ex.beginPath(); ex.ellipse(gx, gy, rx * 1.12, ry * 1.12, 0, 0, Math.PI * 2); /* a bit over-size: the O's counter is squarer than an ellipse, so this tucks under its ink instead of leaving a dark ring */ ex.fill(); this.oGeo.mask = e.toDataURL(); }
     this.oS = cover / Math.min(rx, ry);
     window.gsap.set(title, { transformOrigin: `${(cx - tx).toFixed(1)}px ${(cy - ty).toFixed(1)}px` });
     const pi = this.$('portalImg'); if (pi) pi.style.transformOrigin = `${cx.toFixed(1)}px ${cy.toFixed(1)}px`;
@@ -632,7 +646,90 @@ class Component extends DCLogic {
       const pos = (PT.pos || '50% 50%').split(' ').map(v => parseFloat(v) / 100);
       const ex = (W - iw) * pos[0] + PT.eye[0] * iw, ey = (H - ih) * pos[1] + PT.eye[1] * ih;
       pe.style.transformOrigin = `${ex.toFixed(1)}px ${ey.toFixed(1)}px`;
+      this.eyeXY = [ex, ey];
+      // feather the photo's left/right edges into the portal's white so the shirt doesn't end on a hard line
+      if (pi) {
+        const X = (W - iw) * pos[0], fe = iw * 0.12;
+        const m = X > 1 ? `linear-gradient(90deg, transparent ${X.toFixed(1)}px, #000 ${(X + fe).toFixed(1)}px, #000 ${(X + iw - fe).toFixed(1)}px, transparent ${(X + iw).toFixed(1)}px)` : 'none';
+        pi.style.webkitMaskImage = pi.style.maskImage = m;
+      }
     }
+  }
+
+  // ═══ LOADER DOTS: when the loader hits 100%, his portrait slowly forms as an LED dot matrix, holds, then shatters and falls.
+  // The faint dots left over keep drifting down behind the whole page. playDots(done) runs it; done() fires as the pieces fall.
+  setupDots() {
+    const D = SITE.hero.dots, cv = this.$('dots'), g = window.gsap;
+    if (!D || !cv || this.reduced || !g) return;
+    const ctx = cv.getContext('2d'), mobile = this.state.mobile, cols = mobile ? 64 : 104;
+    const clamp01 = x => Math.max(0, Math.min(1, x)), ease = t => t * t * (3 - 2 * t), rnd = (a, b) => a + Math.random() * (b - a);
+    let W = 0, H = 0, dpr = 1, cells = [], falling = [], drift = [], phase = 'idle', f = 0, hold = 0, onDone = null;
+    let last = performance.now(), lastY = window.scrollY, blank = true;
+    const size = () => { dpr = Math.min(2, window.devicePixelRatio || 1); W = window.innerWidth; H = window.innerHeight; cv.width = W * dpr; cv.height = H * dpr; };
+    const box = () => { const S = Math.min(W, H) * 0.9; return { S, x0: (W - S) / 2, y0: (H - S) / 2, pitch: S / cols }; }; // centred on the loader
+    const spot = (cl, B) => [B.x0 + cl.c * B.pitch, B.y0 + cl.r * B.pitch];
+    // sample the photo into a grid; flood-fill the white backdrop from the edges so only he becomes dots
+    const sample = im => {
+      const oc = document.createElement('canvas'); oc.width = oc.height = cols;
+      const oc2 = oc.getContext('2d', { willReadFrequently: true }); oc2.drawImage(im, 0, 0, cols, cols);
+      const px = oc2.getImageData(0, 0, cols, cols).data, lum = new Float32Array(cols * cols), bg = new Uint8Array(cols * cols), q = [];
+      for (let i = 0; i < cols * cols; i++) lum[i] = (px[i * 4] * 0.299 + px[i * 4 + 1] * 0.587 + px[i * 4 + 2] * 0.114) / 255;
+      for (let i = 0; i < cols; i++) q.push(i, (cols - 1) * cols + i, i * cols, i * cols + cols - 1);
+      while (q.length) { const k = q.pop(); if (bg[k] || lum[k] < 0.9) continue; bg[k] = 1; const x = k % cols, y = (k / cols) | 0; if (x > 0) q.push(k - 1); if (x < cols - 1) q.push(k + 1); if (y > 0) q.push(k - cols); if (y < cols - 1) q.push(k + cols); }
+      for (let k = 0; k < cols * cols; k++) if (!bg[k]) cells.push({ c: k % cols, r: (k / cols) | 0, b: 0.22 + 0.78 * Math.pow(lum[k], 0.9), d: Math.random() * 0.5, fx: rnd(-0.25, 0.25) * W, fy: rnd(-0.25, 0.25) * H });
+    };
+    const shatter = () => {
+      phase = 'fall'; const B = box(), cx = B.x0 + B.S / 2;
+      falling = cells.map(cl => { const [x, y] = spot(cl, B); return { x, y, vx: (x - cx) * rnd(0.2, 0.9) + rnd(-60, 60), vy: rnd(-220, 20), b: cl.b, s: B.pitch * 0.62 * (0.55 + 0.45 * cl.b) }; });
+      if (!mobile) for (let i = 0; i < D.drift; i++) // the faint snow that stays for the rest of the page
+        drift.push({ x: rnd(0, W), y: rnd(-H * 1.2, -10), vy: rnd(14, 42), sway: rnd(0, 6.28), s: rnd(1.2, 2.8), a: D.driftAlpha * rnd(0.45, 1), red: Math.random() < 0.12, z: rnd(0.3, 1) });
+      setTimeout(() => { const d = onDone; onDone = null; d && d(); }, (D.revealAfter || 0.6) * 1000);
+    };
+    const frame = () => {
+      const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now;
+      const sy = window.scrollY, dy = sy - lastY; lastY = sy;
+      if (phase === 'form') { f = Math.min(1, f + dt / (D.formSecs || 2.4)); if (f >= 1) { hold += dt; if (hold >= (D.hold || 0.5)) shatter(); } }
+      if (phase === 'idle' && !drift.length) return;
+      if (phase === 'fall' && falling.length && falling.every(d => d.dead)) { falling = []; phase = 'done'; cv.style.zIndex = '80'; } // back under the page chrome
+      if (phase === 'done' && !drift.length) { if (!blank) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); blank = true; } return; }
+      blank = false;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      if (phase === 'form') { // assemble: each dot glides into place on its own delay
+        const B = box(); ctx.fillStyle = '#F2F2F2';
+        for (const cl of cells) {
+          const t = ease(clamp01((f - cl.d) / 0.5)); if (t <= 0.01) continue;
+          const [tx, ty] = spot(cl, B), s = B.pitch * 0.62 * (0.55 + 0.45 * cl.b);
+          ctx.globalAlpha = cl.b * t;
+          ctx.fillRect(tx + cl.fx * (1 - t) - s / 2, ty + cl.fy * (1 - t) - s / 2, s, s);
+        }
+      }
+      if (phase === 'fall') { // gravity takes the broken portrait off the bottom of the screen
+        ctx.fillStyle = '#F2F2F2';
+        for (const d of falling) {
+          if (d.dead) continue;
+          d.vy += 1100 * dt; d.vx *= 0.995; d.x += d.vx * dt; d.y += d.vy * dt - dy; d.b *= 0.992;
+          if (d.y > H + 20 || d.b < 0.02) { d.dead = true; continue; }
+          ctx.globalAlpha = d.b; ctx.fillRect(d.x - d.s / 2, d.y - d.s / 2, d.s, d.s);
+        }
+      }
+      for (const d of drift) { // slow, faint fall that keeps going down the page; scrolling nudges it (parallax)
+        d.y += d.vy * dt - dy * 0.12 * d.z; d.sway += dt * 0.8;
+        if (d.y > H + 10) { d.y = -10; d.x = rnd(0, W); } else if (d.y < -H * 1.3) d.y = H + 5;
+        ctx.globalAlpha = d.a * (d.y < 0 ? 0 : 1); ctx.fillStyle = d.red ? '#E1301C' : '#F2F2F2';
+        ctx.fillRect(d.x + Math.sin(d.sway) * 6 * d.z - d.s / 2, d.y, d.s, d.s);
+      }
+      ctx.globalAlpha = 1;
+    };
+    size();
+    const im = new Image(), ready = new Promise(r => { im.onload = () => { if (this.alive !== false) sample(im); r(); }; im.onerror = r; setTimeout(r, 3000); });
+    im.src = D.image;
+    this.playDots = done => ready.then(() => {
+      if (!cells.length) return done();
+      onDone = done; phase = 'form'; f = 0; hold = 0; last = performance.now();
+      cv.style.zIndex = '201'; // above the loader while it plays
+    });
+    this.onDotsResize = size; window.addEventListener('resize', size);
+    this.dotsTick = frame; g.ticker.add(frame);
   }
 
   // ═══ HERO SCROLL: title parallax + photo push-in + shader signal warp → CRT switch-off
@@ -651,22 +748,49 @@ class Component extends DCLogic {
     if (portalOn) {
       this.measureO(oChar, title, screen);
       ST.addEventListener('refreshInit', () => { if ((this.heroP || 0) < 0.001) this.measureO(oChar, title, screen); });
+      // re-trace the O once its webfont is really in: traced with a fallback font, the hole comes out too small (dark ring inside the O)
+      if (document.fonts) {
+        const cs = getComputedStyle(oChar), remeasure = () => { if ((this.heroP || 0) < 0.001) this.measureO(oChar, title, screen); };
+        document.fonts.load(`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`, 'O').then(remeasure, () => {});
+        document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', remeasure);
+      }
       const others = this.$$('char').filter(c => c !== oChar);
       tl.to(others, { opacity: 0, yPercent: 30, duration: 0.16, stagger: { each: 0.008, from: 'center' } }, 0.03)
         .to(title, { scale: () => this.oS, duration: 0.6, ease: 'expo.in' }, 0.08)
-        .to(oChar, { opacity: 0, duration: 0.06 }, 0.6)
+        .to(oChar, { opacity: 0, duration: 0.15, ease: 'power1.inOut' }, 0.5) // gradual, so the ring melts away instead of popping
         .fromTo(portal, { opacity: 0 }, { opacity: 1, duration: 0.08, immediateRender: false }, 0.05)
         .to(this.$('photo'), { opacity: 0.3, duration: 0.4 }, 0.15)
         .fromTo(pImg, { scale: 1.7 }, { scale: 1, force3D: false, duration: 0.56, ease: 'power2.out', immediateRender: false }, 0.08);
       // desktop only: push on into his eye. Mobile goes straight from the open O into About.
-      if (!this.state.mobile) tl.fromTo(this.$('portalEye'), { scale: 1 }, { scale: () => PT.eyeZoom || 7, force3D: false, duration: 0.34, ease: 'power2.in', immediateRender: false }, 0.66);
+      // The eye glides to the centre of the screen as it zooms, and the zoom finishes (0.64→0.92) before About rises over it.
+      if (!this.state.mobile) tl.fromTo(this.$('portalEye'), { scale: 1, x: 0, y: 0 }, {
+        scale: () => PT.eyeZoom || 7, x: () => window.innerWidth / 2 - (this.eyeXY ? this.eyeXY[0] : window.innerWidth / 2),
+        y: () => window.innerHeight / 2 - (this.eyeXY ? this.eyeXY[1] : window.innerHeight / 2),
+        force3D: false, duration: 0.28, ease: 'power2.inOut', immediateRender: false }, 0.64);
       const paint = () => {
         const k = g.getProperty(title, 'scaleX') || 1, O = this.oGeo; if (!O || !O.mask) return;
         const full = k * Math.min(O.rx, O.ry) > O.cover, st = portal.style;
-        const img = full ? 'none' : 'url(' + O.mask + ')', size = `${(O.w * k).toFixed(1)}px ${(O.h * k).toFixed(1)}px`, pos = `${(O.cx - O.gx * k).toFixed(1)}px ${(O.cy - O.gy * k).toFixed(1)}px`;
+        let img = full ? 'none' : 'url(' + O.mask + ')', size = `${(O.w * k).toFixed(1)}px ${(O.h * k).toFixed(1)}px`, pos = `${(O.cx - O.gx * k).toFixed(1)}px ${(O.cy - O.gy * k).toFixed(1)}px`;
+        // once the hole is big, swap the pixel mask for a smooth ellipse (the raster would show stair-steps). It's a touch
+        // larger than the counter so its edge hides under the O's ink until the letter fades, and it has a soft rim.
+        // As the O letter fades, the window keeps widening with a soft vignette rim, so no hard ring is left behind.
+        const fadeO = k > 4 ? 1 - (+g.getProperty(oChar, 'opacity') || 0) : 0;
+        oChar.style.filter = fadeO > 0.01 ? `blur(${(fadeO * 2.5).toFixed(2)}px)` : ''; // the fading letter's inner edge dissolves instead of drawing a line across his face
+        if (!full && k > 4) {
+          const grow = 1.1 + fadeO * 1.7;
+          const ex = (O.rx * k * grow).toFixed(1), ey = (O.ry * k * grow).toFixed(1), soft = (94 - fadeO * 30).toFixed(1);
+          img = `radial-gradient(${ex}px ${ey}px at ${O.cx.toFixed(1)}px ${O.cy.toFixed(1)}px, #000 ${soft}%, transparent 100%)`; size = '100% 100%'; pos = '0 0';
+        }
         st.webkitMaskImage = st.maskImage = img; st.webkitMaskSize = st.maskSize = size; st.webkitMaskPosition = st.maskPosition = pos;
+        // the O's red RGB-split shadow would scale into a big red ring across his face: drop it while the O grows
+        if (k > 1.15) { if (oChar.dataset.rgb === undefined) { oChar.dataset.rgb = oChar.style.textShadow; oChar.style.textShadow = 'none'; } }
+        else if (oChar.dataset.rgb !== undefined) { oChar.style.textShadow = oChar.dataset.rgb; delete oChar.dataset.rgb; }
       };
       tl.eventCallback('onUpdate', paint);
+      // ScrollTrigger.refresh() rewinds tl to measure and then restores it silently, leaving the mask at its start size
+      // (a dark ring inside the O) — so repaint after every refresh and on each scroll update too.
+      this.portalPaint = paint;
+      ST.addEventListener('refresh', paint);
     } else {
       tl.to(lines[0] || {}, { xPercent: -16, duration: 0.7 }, 0)
         .to(lines[1] || {}, { xPercent: 16, duration: 0.7 }, 0)
@@ -688,6 +812,7 @@ class Component extends DCLogic {
       onUpdate: self => {
         const p = self.progress;
         this.heroP = p;
+        this.portalPaint && this.portalPaint();
         this.waveAmp = 1 + p * 3.5;
         const w = warpOn ? sstep(0.32, 0.82, p) : 0;
         this.heroWarp = w;
@@ -905,7 +1030,7 @@ class Component extends DCLogic {
         g.fromTo(it, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: M.dur.base, ease: M.ease.out, delay: col * 0.08, scrollTrigger: st(it, { start: 'top 95%', toggleActions: 'play none none none' }), onComplete: () => g.set(it, { clearProps: 'transform,opacity' }) });
       });
 
-      // ── FINALE: CRT power-on line → full-bleed push-in → words fly in toward his pointing hand → orange duotone hit → power-off
+      // ── FINALE: camera flash on entry → full-bleed push-in → words fly in toward his pointing hand → orange duotone hit → power-off
       const fin = this.$('finale');
       if (false) {
         const img = this.$('finImg'), fw = q('[data-fw]', fin);
@@ -913,11 +1038,16 @@ class Component extends DCLogic {
         g.fromTo(fw, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: M.dur.base, ease: M.ease.out, stagger: 0.08, scrollTrigger: st(fin, { start: 'top 45%' }) });
       }
       if (fin && !R) {
-        const scr = this.$('finScreen'), img = this.$('finImg'), fw = q('[data-fw]', fin), flash = this.$('finFlash'), tint = this.$('finTint'), lab = this.$('finLabel');
+        const img = this.$('finImg'), fw = q('[data-fw]', fin), flash = this.$('finFlash'), tint = this.$('finTint'), lab = this.$('finLabel');
+        // camera flash fires the instant the section scrolls into view (photo is never hidden); replays after scrolling back above it
+        g.set(flash, { opacity: 0 });
+        ST.create({
+          trigger: fin, start: 'top 85%',
+          onEnter: () => g.timeline().set(flash, { opacity: 1 }).to(flash, { opacity: 0, duration: 0.7, ease: 'power2.out' }),
+          onLeaveBack: () => { g.killTweensOf(flash); g.set(flash, { opacity: 0 }); },
+        });
         const ftl = g.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: fin, start: 'top top', end: 'bottom bottom', scrub: M.scrub } });
-        ftl.fromTo(scr, { clipPath: 'inset(49.6% 0% 49.6% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.2, ease: 'expo.inOut' }, 0.02)
-          .fromTo(flash, { opacity: 0.7 }, { opacity: 0, duration: 0.1, ease: 'steps(4)' }, 0.02)
-          .fromTo(img, { scale: 1.55, xPercent: 6 }, { scale: 1.04, xPercent: -2, duration: 0.82 }, 0)
+        ftl.fromTo(img,{ scale: 1.55, xPercent: 6 }, { scale: 1.04, xPercent: -2, duration: 0.82 }, 0)
           .fromTo(lab, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.1 }, 0.24)
           .fromTo(fw, { xPercent: () => (mobile ? -60 : -140), opacity: 0, skewX: -28, textShadow: () => this.splitRgb() },
             { xPercent: 0, opacity: 1, skewX: 0, textShadow: () => this.restRgb(), duration: 0.22, stagger: 0.07, ease: 'power3.out' }, 0.28)
@@ -1837,7 +1967,8 @@ class Component extends DCLogic {
       footPull: S.reduced ? '0px' : '-30vh', // footer rises over the end of the finale — no black gap
       hasFrom: !!SITE.footer.from,
       heroH: S.reduced ? '100vh' : (S.mobile ? '220vh' : '360vh'),
-      aboutPull: S.reduced ? '0px' : (S.mobile ? '-55vh' : '-70vh'), // About rises over the last part of the eye zoom — no blank gap
+      // About rises over the end of the hero (no blank gap). Desktop: only a short overlap, so the eye zoom is seen finishing first.
+      aboutPull: S.reduced ? '0px' : (S.mobile ? '-55vh' : '-18vh'),
       // mobile = "lite": no pinning, sections flow normally with simple fades
       bbStageH: (S.reduced || S.mobile) ? 'auto' : '320vh', bbGlobeDisp: (S.reduced || S.mobile) ? 'none' : 'block',
       bbSticky: (S.reduced || S.mobile) ? 'relative' : 'sticky',

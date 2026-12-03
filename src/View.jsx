@@ -9,6 +9,7 @@ export default function View(v) {
       <a className="dc1" href="#main" data-skip="" style={{"position": "fixed", "left": "12px", "top": "-60px", "zIndex": "110", "padding": "12px 16px", "background": "#E1301C", "color": "#0A0A0A", "fontFamily": "var(--f-mono)", "fontSize": "12px", "letterSpacing": ".14em", "textTransform": "uppercase", "transition": "top .2s"}}>
         {"Skip to content"}
       </a>
+      <canvas data-bb="dots" aria-hidden="true" style={{"position": "fixed", "inset": "0", "width": "100%", "height": "100%", "zIndex": "80", "pointerEvents": "none"}}></canvas>
       <div data-bb="progress" aria-hidden="true" style={{"position": "fixed", "top": "0", "left": "0", "right": "0", "height": "2px", "zIndex": "92", "background": "var(--signal)", "boxShadow": "0 0 10px var(--signal-hot)", "transformOrigin": "0 50%", "transform": "scaleX(0)", "pointerEvents": "none"}}></div>
       <nav data-bb="nav" style={{"position": "fixed", "top": "0", "left": "0", "right": "0", "zIndex": "90", "opacity": "0", "background": "linear-gradient(180deg,rgba(10,10,10,.85),rgba(10,10,10,0))"}}>
         <div style={{"maxWidth": "var(--max)", "margin": "0 auto", "padding": "clamp(14px,2.4vh,24px) var(--gutter)", "display": "flex", "justifyContent": "space-between", "alignItems": "center", "gap": "24px"}}>
@@ -523,6 +524,16 @@ export default function View(v) {
             <span>
               {v.footer?.copyright}
             </span>
+            {v.footer?.credit && (
+              <span style={{"display": "inline-flex", "alignItems": "center"}}>
+                {v.footer.credit.label}&nbsp;
+                <a data-magnetic="" href={v.footer.credit.href} target="_blank" rel="noopener noreferrer" aria-label={`${v.footer.credit.label} ${v.footer.credit.name} on Instagram (opens in a new tab)`} style={{"display": "inline-flex", "alignItems": "center", "minHeight": "44px", "padding": "0 4px", "color": "var(--paper-dim)"}}>
+                  <span data-mag-inner="" data-scramble="" style={{"display": "inline-block"}}>
+                    {v.footer.credit.name}
+                  </span>
+                </a>
+              </span>
+            )}
             <a data-magnetic="" href="#top" style={{"display": "flex", "alignItems": "center", "minHeight": "44px", "padding": "0 4px", "color": "var(--paper-dim)"}}>
               <span data-mag-inner="" data-scramble="" style={{"display": "inline-block"}}>
                 {"Back to top ↑"}
