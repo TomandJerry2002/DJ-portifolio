@@ -1,31 +1,19 @@
-/* Global tokens + resets */
+/* Global tokens, resets and shared rules from the design */
 :root{--ink:#0A0A0A;--ink-2:#141414;--line:#2A2A2A;--mute:#8C8C8C;--paper:#F2F2F2;--paper-dim:#BDBDBD;--signal:#E1301C;--signal-hot:#FF4128;--signal-deep:#6E1206;--teal:#14A3A8;--f-display:'Unbounded',sans-serif;--f-body:'General Sans',sans-serif;--f-mono:'IBM Plex Mono',monospace;--gutter:clamp(20px,4vw,56px);--section-y:clamp(96px,13vw,190px);--max:1440px;--rgb:-2px 0 rgba(225,48,28,.75),2px 0 rgba(242,242,242,.18)}
-
 html,body{margin:0;background:#0A0A0A;color:#F2F2F2;-webkit-font-smoothing:antialiased;scrollbar-width:none;-ms-overflow-style:none}
-
 html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
-
-html.lenis,html.lenis body{height:auto}
-.lenis.lenis-smooth{scroll-behavior:auto!important}
-.lenis.lenis-stopped{overflow:hidden}
-
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
 html.bb-cursor,html.bb-cursor *{cursor:none!important}
-
-a{color:#F2F2F2;text-decoration:none;transition:color .15s ease}
-a:hover{color:#14A3A8}
-
+a{color:#F2F2F2;text-decoration:none;transition:color .15s ease}a:hover{color:#14A3A8}
 button{font:inherit;color:inherit;transition:scale .16s cubic-bezier(.23,1,.32,1)}
-
 button:active:not([data-bkzone]):not(:disabled){scale:.97}
-
-@media (hover:none){[data-hov]{display:none}
-}
-
+@media (hover:none){[data-hov]{display:none}}
 ::selection{background:#E1301C;color:#0A0A0A}
-
-:focus{outline:none}
-:focus-visible{outline:2px solid #E1301C;outline-offset:3px;box-shadow:0 0 0 5px rgba(225,48,28,.25)}
-
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
-}
-
+:focus{outline:none}:focus-visible{outline:2px solid #E1301C;outline-offset:3px;box-shadow:0 0 0 5px rgba(225,48,28,.25)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+.bb-deckrow{display:grid;justify-items:center}
+[data-bb="portraitCanvas"]{transform-origin:0 0}
+[data-bb="portrait"].is-zoomed{cursor:grab}
+[data-bb="portrait"] .bb-ptbtn{font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#F2F2F2;background:rgba(10,10,10,.82);border:1px solid rgba(242,242,242,.28);border-radius:999px;padding:9px 14px;cursor:pointer}
+[data-bb="portrait"] .bb-ptbtn:hover,[data-bb="portrait"] .bb-ptbtn:focus-visible{border-color:#FF4128;color:#fff}
+@media (hover:hover){[data-bb="cursor"]{background:#FFFFFF!important;mix-blend-mode:difference;transition:width .3s cubic-bezier(.23,1,.32,1),height .3s cubic-bezier(.23,1,.32,1),margin .3s cubic-bezier(.23,1,.32,1)}html:has(img:hover,figure:hover,button:has(img):hover,a:has(img):hover) [data-bb="cursor"]{width:180px!important;height:180px!important;margin:-90px 0 0 -90px!important}}

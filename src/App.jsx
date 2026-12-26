@@ -1,7 +1,6 @@
-// Site logic — ported 1:1 from "Benji Beats.dc.html". Content lives in SITE below.
+// Site logic, ported 1:1 from "Benji Beats.dc.html". Content lives in SITE below.
 import React from 'react';
 import View from './View.jsx';
-import { COAST, LAND, INDIA } from './data/land.js';
 
 const DCLogic = React.Component;
 
@@ -18,9 +17,11 @@ const SITE = {
     favicon: '/favicon.svg',
   },
   artist: { stageName: 'BENJAMIN SOLOMON', realName: 'Benjamin Solomon' },
+  // photo fixed behind the whole site (pos = which part of the photo stays in view)
+  siteBg: { image: IMG + 'photo-07.webp', pos: '50% 30%' },
   nav: [
     { label: 'About', href: '#about' }, { label: 'DJ', href: '#dj' },
-    { label: 'Beatbox', href: '#beatbox' }, { label: 'Gallery', href: '#gallery' },
+    { label: 'Gallery', href: '#gallery' },
   ],
   hero: {
     titleLines: ['BENJAMIN', 'SOLOMON'],
@@ -29,10 +30,7 @@ const SITE = {
     video: '', // e.g. '/video/hero.mp4' — replaces the image when set
     scrollLabel: 'Scroll',
     // Scroll-through portal: the camera flies into this letter's hole and his picture opens up inside it
-    portal: { line: 1, char: 3, image: IMG + 'benji-portrait.jpg', pos: '50% 100%', bg: '#FFFFFF', ratio: 1, eye: [0.727, 0.385], eyeZoom: 4.5 }, // eye = his iris as a fraction of the photo; the camera dives into it, then fades to black into About // portrait sits on pure white; the portal fills with the same white so the edges disappear // line 1 = SOLOMON, char 3 = its second O
-    // Loader dot matrix: at 100% his portrait slowly forms in LED dots (formSecs), holds (hold), shatters and falls; the site
-    // reveals revealAfter seconds into the fall. Faint dots (drift, driftAlpha) then keep falling behind the page. null = off.
-    dots: { image: IMG + 'benji-portrait.jpg', formSecs: 2.4, hold: 0.5, revealAfter: 0.6, drift: 220, driftAlpha: 0.16 },
+    portal: { line: 1, char: 3, image: IMG + 'benji-portrait.jpg', pos: '50% 100%', bg: '#FFFFFF', ratio: 1, eye: [0.727, 0.385], eyeZoom: 7 }, // eye = his iris as a fraction of the photo; the camera dives into it, then fades to black into About // portrait sits on pure white; the portal fills with the same white so the edges disappear // line 1 = SOLOMON, char 3 = its second O
   },
   about: {
     heading: 'Live, loud, limitless',
@@ -52,6 +50,16 @@ const SITE = {
     // word (lowercase, no punctuation) → typeface: marker | serif | neon | glitch
     statementAccents: { energy: 'marker', emotion: 'serif', connection: 'neon', alive: 'glitch', rhythm: 'serif', soul: 'serif', loud: 'glitch', limitless: 'neon' },
     statementLastLine: 'marker', // font for the final line ("Let's go there-together.")
+    // vinyl deck that plays the quote: drag the record onto the platter
+    deck: {
+      label: 'Benji Beats', side: 'Side A', sleeve: ['Live', 'Loud', 'Limitless'], zone: ['Drop', 'it', 'here'], wait: ['Play', 'the', 'record'],
+      // pressed into the grooves of the record (outer ring, inner ring)
+      grooves: ['The journey is live, loud, and limitless \u2726 The journey is live, loud, and limitless \u2726', 'Live \u00B7 loud \u00B7 limitless \u00B7 Live \u00B7 loud \u00B7 limitless \u00B7'],
+      idle: 'Drag the record onto the deck', playing: 'Now playing \u00B7 Side A', drop: 'Let go to drop the needle',
+      place: 'Put the record on the deck', lift: 'Lift the record off the deck',
+      // once the poster has formed (double-tap or double-click the poster also zooms)
+      zoomIn: 'Double-tap to zoom', zoomOut: 'Zoom out', again: 'Spin again',
+    },
   },
   band: ['Beatboxer', 'DJ', 'Producer', 'Instrumentalist'],
   dj: {
@@ -77,6 +85,9 @@ const SITE = {
   },
   beatbox: {
     heading: 'The Beatboxer',
+    photo: IMG + 'photo-02.webp', photoAlt: 'Benjamin Solomon beatboxing into the mic on stage', photoCaption: 'On the mic',
+    record: { label: 'Benji Beats', side: 'Side B \u00B7 33\u2153' },
+    home: { name: 'Bengaluru', coords: '12.97\u00B0 N, 77.59\u00B0 E', lat: 12.97, lon: 77.59, label: 'Bengaluru \u00B7 IN' },
     featured: { title: 'Watch on YouTube', thumb: IMG + 'photo-02.webp', youtubeId: 'Sd0XuEWpAms', link: 'https://youtu.be/Sd0XuEWpAms', platform: 'YouTube' },
     clipsLabel: 'Shorts',
     clips: [
@@ -182,10 +193,10 @@ const SITE = {
   },
   footer: {
     noteLabel: 'Beyond the stage',
-    note: 'While he performs at major underground music festivals and venues, Benjamin Is widely known online for his artistic blend of different types of music in collaborations. He’s pretty active in connecting with well-known content creators, indie musicians, and hip-hop artists across India. A good example is when he joined Desibels, a project that unites several branches of Indian music through which he brought his innovative beatboxing and electronic DJing alongside the work of classical artists (such as Carnatic mridangam players) and B-boys to bridge old-school rhythms with modern hip-hop culture.',
+    note: 'While he performs at massive underground music festivals and clubs, Benjamin is widely recognized in the digital space for creative cross-genre collaborations. He regularly interacts with well-known content creators, indie musicians, and hip-hop artists across India. For instance, he participated in projects like Desibels, which brings together the different elements of Indian music, pairing his cutting-edge beatboxing and electronic DJing alongside traditional classical artists (like Carnatic mridangam players) and B-boys to bridge old-school rhythms with modern hip-hop culture',
     from: '', // optional signature line under the note
     copyright: '\u00A9 2026 Benjamin Solomon',
-    credit: { label: 'Built by', name: 'RIPJRY', href: 'https://www.instagram.com/ripjry/' }, // site credit, links to Instagram
+    credit: { label: 'Designed & built by', handle: '@ripjry', url: 'https://www.instagram.com/ripjry/' },
   },
 };
 
@@ -219,6 +230,8 @@ const MOTION = {
   start: 'top 85%',
   toggle: 'play none none reverse',
 };
+// world land mask, 240 x 120 cells at 1.5 deg, one bit per cell (Natural Earth 1:50m via world-atlas, public domain)
+const LAND_B64 = 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADofwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPj/n////2MAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/++f///x8AACABgGkAAOABAAAAAAAAAAAAAAAAWPw//v///wMAAD8AAAAAAAA4AAAAAAAAAAAAAAAHAMAB/P///w8AAAwAAAAAAAgwAAAAAAAAAAAAAAC8cxgDAP7//wcAAAAAAIAHAMD/DwD0AAAAAAAAAOACAAAAAPz//wcAAAAAAGAAAPz/AQAAAAAAAAAAAOA/Y7UDAPD/vwEAAAAAABjAwP//9z9AAAAA/P////////////////////////////////////9/APj/A0/8X4PkB9j//wAAAPA/AADj/v///////wc9/P///////////////////wcAnBMAAgAAAAAAAAAAyP///////////////////wFAOABAAQAAAAAAAAAA5////////////////////8GBBwAAAAAAAAAAAAAAAOD//////8sCH8AfAAwAwL////////////////9/APz//////wNxDIAPAAAI8M////////////////8fAPjf/////wHwAwAOAAAA+M///////////////+ADAPAB+P///wHwMwAAAAAA+A////////////9/YhgAAIAC4P///wPgfwAAAAAQABf///////////8fAB4AACAAAP///x/ofwAAAAAwYMb///////////8PAB8AAAQAgP7////5/wEAAABMwOD///////////8DAA8AAAAAAPz////5/wcAAADs8P////////////8/AAcAAAAAAPj////7/wMAAADi+f////////////+/AAEAAAAAAPj/////jwAAAAAw/v////////////+/gAAAAAAAAOD/////Gw4AAACA//////////////8fAAAAAAAAAOD/////HxAAAACA//////////////8fAAAAAAAAAOD/////PwAAAACA//9P/vj///////8PAAAAAAAAAOD/////EwAAAACA//wHfPz////////HAAAAAAAAAOD/////AQAAAAD8g/EH8Pj////////gAAAAAAAAAOD///9/AAAAAAD8Aebn+fH//////z8AAAAAAAAAAOD///9/AAAAAAD8AGD+//H//////xpgAAAAAAAAAMD///8/AAAAAAD8AMT8//H/////fzggAAAAAAAAAID///8fAAAAAAAQdADs//v//////zE4AAAAAAAAAID///8fAAAAAACwfwBD/////////zA/AAAAAAAAAAD+//8HAAAAAAD4fwAA/////////0AHAAAAAAAAAAD8//8DAAAAAAD8/2OA/////////4EAAAAAAAAAAADo//8DAAAAAAD+/+///////////wEAAAAAAAAAAAD4/xkCAAAAAAD+//////z//////wEAAAAAAAAAAADYfwACAAAAAID///8///n//////wAAAAAAAAAAAACgfwAGAAAAAMD///9//8H//////wAAAAAAAAAAAAAgfwAAAAAAAMD///9//jPg////fwAAAAAAAAAAAAAAfgAAAAAAAOD//////H/A////PwEAAAAAAAAAAAAAfAAIAAAAAOD//////f/A/+//BwAAAAAAAAAAAAAAfDBwAAAAAOD/////+X8A/sN/AAAAAAAAAAAAAAAA+DgAAwAAAOD/////+T8A/oA/AwAAAAAAAAAAAAAA4B8AAAAAAOD/////8x8AfoB/AAMAAAAAAAAAAAAAgPwAAAAAAOD/////8wcAPgD+AAEAAAAAAAAAAAAAAPgBAAAAAOD/////7wEAHAD+AQEAAAAAAAAAAAAAAMAAAAAAAOD/////PwAAHAD8AQAAAAAAAAAAAAAAAICAAgAAAOD/////HwMAGADgAQ4AAAAAAAAAAAAAAADBfgAAAID//////wMAOABAAAAAAAAAAAAAAAAAAADy/wAAAID//////wEAKAAEAAwAAAAAAAAAAAAAAADw/wEAAAD//////wEAYAAIAAgAAAAAAAAAAAAAAADw/x8AAAB88P///wAAAIAZ4AAAAAAAAAAAAAAAAADg/z8AAAAAwP///wAAAAAbMAAAAAAAAAAAAAAAAADw/z8AAAAAgP//PwAAAAAWfCAAAAAAAAAAAAAAAAD4/z8AAAAAwP//HwAAAAAMficAAAAAAAAAAAAAAAD8//8BAAAAwP//DwAAAAAYPiAFAAAAAAAAAAAAAAD8//8DAAAAwP//BwAAAAA8vgEZAAAAAAAAAAAAAAD8//8/AAAAgP//BwAAAABwMBL+AAAAAAAAAAAAAAD8////AAAAAP//BwAAAABgAADwAQAAAAAAAAAAAAD4////AQAAAP//AwAAAADAAADiAwAAAAAAAAAAAAD4////AQAAAP7/AwAAAAAAHATwBgAAAAAAAAAAAADw////AAAAAP7/AwAAAAAAAAQADAAAAAAAAAAAAADw//9/AAAAAP7/BwAAAAAAAIAAAAAAAAAAAAAAAADg//9/AAAAAP7/BwAAAAAAAICHAAAAAAAAAAAAAADg//8/AAAAAP//BwEAAAAAANDHAAAAAAAAAAAAAADA//8/AAAAAP//hwMAAAAAAPjHAQAAAAAAAAAAAAAA//8/AAAAAP//4QEAAAAAAP7fAQAAAAAAAAAAAAAA/v8/AAAAAP//4AEAAAAAAP7/AwAAAAAAAAAAAAAA/v8fAAAAAP5/wEAAAAAAgP//BwAAAAAAAAAAAAAA/v8fAAAAAP7/4AAAAAAA4P//D0AAAAAAAAAAAAAA/v8DAAAAAPz/4AAAAAAA8P//HwAAAAAAAAAAAAAA/v8AAAAAAPx/YAAAAAAA8P//PwAAAAAAAAAAAAAA/v8AAAAAAPw/AAAAAAAA+P//PwAAAAAAAAAAAAAA/v8AAAAAAPw/AAAAAAAA8P//PwAAAAAAAAAAAAAA/38AAAAAAPgfAAAAAAAA4P//PwAAAAAAAAAAAAAA/z8AAAAAAPAPAAAAAAAA4P//PwAAAAAAAAAAAAAA/x8AAAAAAPAHAAAAAAAA4B/+PwAAAAAAAAAAAAAA/w8AAAAAAPABAAAAAAAA4AP0HwAAAAAAAAAAAAAA/wMAAAAAAAAAAAAAAAAAAADwDwAIAAAAAAAAAACA/wMAAAAAAAAAAAAAAAAAAADgDwAQAAAAAAAAAACA/wEAAAAAAAAAAAAAAAAAAADAAgBwAAAAAAAAAACAfwAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAACAHwAAAAAAAAAAAAAAAAAAAAAABwAQAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAAAAABgAMAAAAAAAAAACADwAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAACABwAAAAAAAAAAAAAAAAAAAAAAAIADAAAAAAAAAADADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAD0AAPD/Htw/AAAAAAAAAAAAAAAAGAAAAAAAAAAA8P9/4P//////AwAAAAAAAAAAAAAAPwAAAAAAAADA/f8/+P///////wcAAAAAAAAAAAAAewAAAAAK//////8///////////8AAAAAAAAACAAA+AAAAMD///////////////////8BAAAAAEAo8P//fwAAAMD//////////////////z8AAAAA////////HwAAAP///////////////////w8AAICB//////8fAAAA/P///////////////////x8AAAj///////8MBMAD/////////////////////x8AAADw//////8fgPAD8P///////////////////wMAAAD+////////DwDw/////////////////////w8AwIP/////////f/7///////////////////////8AAD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
 const STRIPS = 12;
 const RED = '#E1301C', HOT = '#FF4128', TEAL = '#14A3A8';
 const MQ = '(max-width: 860px)';
@@ -325,7 +338,7 @@ class Component extends DCLogic {
     const root = this.rootRef.current; if (!root) return;
     const v = this.restRgb();
     root.style.setProperty('--rgb', v);
-    if (this.introDone) this.$$('char').forEach(c => { if (c.dataset.rgb !== undefined) c.dataset.rgb = v; else c.style.textShadow = v; }); // the growing portal O keeps its shadow off (restored on scroll back)
+    if (this.introDone) this.$$('char').forEach(c => { c.style.textShadow = v; });
   }
 
   componentDidMount() {
@@ -427,8 +440,6 @@ class Component extends DCLogic {
     clearTimeout(this.burstT); clearTimeout(this.sayT); clearInterval(this.shoutT);
     this.audio && this.audio.pause();
     this.tick && window.gsap && window.gsap.ticker.remove(this.tick);
-    this.dotsTick && window.gsap && window.gsap.ticker.remove(this.dotsTick);
-    this.onDotsResize && window.removeEventListener('resize', this.onDotsResize);
     this.lenis && this.lenis.destroy();
     this.ctx && this.ctx.revert();
     this.secCtx && this.secCtx.revert();
@@ -475,7 +486,6 @@ class Component extends DCLogic {
     this.setupGL();
     this.setupWave();
     this.setupAmbient();
-    this.setupDots();
     this.setupChrome();
     this.setupCursor();
     this.setupFxHover();
@@ -517,7 +527,6 @@ class Component extends DCLogic {
     set(this.$('flash'), { opacity: 0 });
     set(this.$('photo'), { opacity: 1 });
     ['sub', 'hud', 'cue', 'nav'].forEach(k => set(this.$(k), { opacity: 1 }));
-    const ld = this.$('loader'); if (ld) ld.style.display = 'none';
     set(this.$('wave'), { opacity: 0.9 });
     this.waveIn = 1; this.introDone = true; this.autoStart();
     setTimeout(() => this.mascotIn(), 300);
@@ -538,66 +547,9 @@ class Component extends DCLogic {
       .to(this, { waveIn: 1, duration: 0.9, ease: 'power2.out' }, 1.2)
       .fromTo(this.$('wave'), { opacity: 0 }, { opacity: 0.9, duration: 0.6 }, 1.2)
       .fromTo(this.$('nav'), { opacity: 0 }, { opacity: 1, duration: 0.6 }, 1.4);
-    this.runLoader(() => tl.play());
+    Object.values(SITE.mascot.frames).forEach(src => { const i = new Image(); i.src = src; });
+    tl.play();
   }
-  // Loading screen: counts up while fonts + hero photo load (min ~1.4s), then wipes up to reveal the hero
-  runLoader(done) {
-    const g = window.gsap, el = this.$('loader'), num = this.$('loadNum'), bar = this.$('loadBar');
-    if (!el) return done();
-    const run = this.$('loadRun'), MS = SITE.mascot, cyc = MS.walkCycle, fr = MS.frames;
-    Object.values(fr).forEach(src => { const i = new Image(); i.src = src; });
-    let last = 0, step = 0;
-    const upd = () => {
-      if (num) num.textContent = String(Math.round(prog.v)).padStart(3, '0');
-      if (bar) bar.style.transform = `scaleX(${(prog.v / 100).toFixed(3)})`;
-      if (run) {
-        run.style.left = prog.v.toFixed(2) + '%';
-        if (prog.v >= 100) run.src = fr.smile;
-        else if (prog.v - last > 1.6) { last = prog.v; step++; run.src = fr[cyc[step % cyc.length]]; }
-      }
-    };
-    const prog = { v: 0 };
-    const img = new Image(); img.src = SITE.hero.image;
-    const assets = Promise.race([
-      Promise.all([document.fonts ? document.fonts.ready : 0, img.decode ? img.decode().catch(() => 0) : 0]),
-      new Promise(r => setTimeout(r, 4000)),
-    ]);
-    // The loader name is a live copy of the hero title (same font, size, spacing), shown smaller in the centre
-    const title = this.$('title'), slot = this.$('loadName'); let clone = null;
-    if (title && slot) {
-      const r = title.getBoundingClientRect();
-      clone = title.cloneNode(true);
-      clone.removeAttribute('data-bb'); clone.removeAttribute('aria-label'); clone.setAttribute('aria-hidden', 'true');
-      clone.querySelectorAll('[data-bb]').forEach(n => n.removeAttribute('data-bb'));
-      clone.querySelectorAll('span').forEach(n => { n.style.opacity = '1'; n.style.transform = 'none'; });
-      Object.assign(clone.style, { position: 'fixed', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', margin: '0', zIndex: '1', pointerEvents: 'none', transformOrigin: '50% 50%' });
-      slot.appendChild(clone);
-      const s0 = Math.min(1, (innerWidth * (innerWidth < 768 ? 0.78 : 0.44)) / r.width);
-      g.set(clone, { x: innerWidth / 2 - (r.left + r.width / 2), y: innerHeight / 2 - (r.top + r.height / 2), scale: s0, force3D: false });
-      this.loadClone = clone;
-    }
-    const trot = setInterval(() => { if (run && prog.v < 100) { step++; run.src = fr[cyc[step % cyc.length]]; } }, 140);
-    const crawl = g.to(prog, { v: 88, duration: 1.4, ease: 'power2.out', onUpdate: upd });
-    Promise.all([assets, crawl.then()]).then(() => {
-      g.to(prog, { v: 100, duration: 0.3, ease: 'power1.out', onUpdate: upd, onComplete: () => {
-        clearInterval(trot); if (run) run.src = fr.smile;
-        // the loader's name flies into the hero title's exact spot, then hands over to the real letters
-        const reveal = dots => {
-          const chars = this.$$('char');
-          const x = g.timeline({ delay: dots ? 0 : 0.15, onComplete: () => { g.set(chars, { opacity: 1 }); el.style.display = 'none'; if (clone) clone.remove(); done(); } });
-          x.to(this.$('loadMeta'), { opacity: 0, duration: 0.35, ease: 'power1.out' }, 0.25);
-          if (clone && dots) x.to(clone, { opacity: 1, duration: 0.4, ease: 'power1.out' }, 0);
-          if (clone) x.to(clone, { x: 0, y: 0, scale: 1, force3D: false, duration: 1.2, ease: 'expo.inOut' }, 0.1);
-          x.to(this.$('loadBg'), { opacity: 0, duration: 1, ease: 'power2.inOut' }, 0.45);
-        };
-        if (!this.playDots) return reveal(false);
-        // at 100%: name + counter step aside, the dot-matrix portrait forms, shatters, and the reveal starts as it falls
-        g.to([this.$('loadMeta'), clone].filter(Boolean), { opacity: 0, duration: 0.4, ease: 'power1.out' });
-        this.playDots(() => reveal(true));
-      } });
-    });
-  }
-
   // Finds the hole (counter) of the portal letter by rasterising it, so the picture opens exactly inside the O
   measureO(ch, title, screen) {
     const off = el => { let x = 0, y = 0; while (el && el !== screen) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return [x, y]; };
@@ -625,7 +577,7 @@ class Component extends DCLogic {
       stack.push(i + 1, i - 1, i + W0, i - W0);
     }
     const mc = document.createElement('canvas'); mc.width = W0; mc.height = H0;
-    const mx = mc.getContext('2d'), md = mx.createImageData(W0, H0), grow = Math.max(2, Math.round(fs * 0.03)); // reach under the O's ink so no dark ring shows inside the counter
+    const mx = mc.getContext('2d'), md = mx.createImageData(W0, H0), grow = Math.max(1, Math.round(fs * 0.012));
     for (let py = 0; py < H0; py++) for (let px = 0; px < W0; px++) {
       if (!fill[py * W0 + px]) continue;
       for (let dy = -grow; dy <= grow; dy++) for (let dx = -grow; dx <= grow; dx++) { const q = ((py + dy) * W0 + px + dx) * 4; if (q >= 0 && q < md.data.length) md.data[q + 3] = 255; }
@@ -636,7 +588,7 @@ class Component extends DCLogic {
     const cx = ox + gx - pad, cy = oy + gy - pad, W = screen.clientWidth, H = screen.clientHeight;
     const cover = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) * 1.05;
     this.oGeo = { cx, cy, rx, ry, cover, gx, gy, w: W0, h: H0, mask: hasMask ? mc.toDataURL() : null };
-    if (!hasMask) { const e = document.createElement('canvas'); e.width = W0; e.height = H0; const ex = e.getContext('2d'); ex.beginPath(); ex.ellipse(gx, gy, rx * 1.12, ry * 1.12, 0, 0, Math.PI * 2); /* a bit over-size: the O's counter is squarer than an ellipse, so this tucks under its ink instead of leaving a dark ring */ ex.fill(); this.oGeo.mask = e.toDataURL(); }
+    if (!hasMask) { const e = document.createElement('canvas'); e.width = W0; e.height = H0; const ex = e.getContext('2d'); ex.beginPath(); ex.ellipse(gx, gy, rx, ry, 0, 0, Math.PI * 2); ex.fill(); this.oGeo.mask = e.toDataURL(); }
     this.oS = cover / Math.min(rx, ry);
     window.gsap.set(title, { transformOrigin: `${(cx - tx).toFixed(1)}px ${(cy - ty).toFixed(1)}px` });
     const pi = this.$('portalImg'); if (pi) pi.style.transformOrigin = `${cx.toFixed(1)}px ${cy.toFixed(1)}px`;
@@ -646,90 +598,7 @@ class Component extends DCLogic {
       const pos = (PT.pos || '50% 50%').split(' ').map(v => parseFloat(v) / 100);
       const ex = (W - iw) * pos[0] + PT.eye[0] * iw, ey = (H - ih) * pos[1] + PT.eye[1] * ih;
       pe.style.transformOrigin = `${ex.toFixed(1)}px ${ey.toFixed(1)}px`;
-      this.eyeXY = [ex, ey];
-      // feather the photo's left/right edges into the portal's white so the shirt doesn't end on a hard line
-      if (pi) {
-        const X = (W - iw) * pos[0], fe = iw * 0.12;
-        const m = X > 1 ? `linear-gradient(90deg, transparent ${X.toFixed(1)}px, #000 ${(X + fe).toFixed(1)}px, #000 ${(X + iw - fe).toFixed(1)}px, transparent ${(X + iw).toFixed(1)}px)` : 'none';
-        pi.style.webkitMaskImage = pi.style.maskImage = m;
-      }
     }
-  }
-
-  // ═══ LOADER DOTS: when the loader hits 100%, his portrait slowly forms as an LED dot matrix, holds, then shatters and falls.
-  // The faint dots left over keep drifting down behind the whole page. playDots(done) runs it; done() fires as the pieces fall.
-  setupDots() {
-    const D = SITE.hero.dots, cv = this.$('dots'), g = window.gsap;
-    if (!D || !cv || this.reduced || !g) return;
-    const ctx = cv.getContext('2d'), mobile = this.state.mobile, cols = mobile ? 64 : 104;
-    const clamp01 = x => Math.max(0, Math.min(1, x)), ease = t => t * t * (3 - 2 * t), rnd = (a, b) => a + Math.random() * (b - a);
-    let W = 0, H = 0, dpr = 1, cells = [], falling = [], drift = [], phase = 'idle', f = 0, hold = 0, onDone = null;
-    let last = performance.now(), lastY = window.scrollY, blank = true;
-    const size = () => { dpr = Math.min(2, window.devicePixelRatio || 1); W = window.innerWidth; H = window.innerHeight; cv.width = W * dpr; cv.height = H * dpr; };
-    const box = () => { const S = Math.min(W, H) * 0.9; return { S, x0: (W - S) / 2, y0: (H - S) / 2, pitch: S / cols }; }; // centred on the loader
-    const spot = (cl, B) => [B.x0 + cl.c * B.pitch, B.y0 + cl.r * B.pitch];
-    // sample the photo into a grid; flood-fill the white backdrop from the edges so only he becomes dots
-    const sample = im => {
-      const oc = document.createElement('canvas'); oc.width = oc.height = cols;
-      const oc2 = oc.getContext('2d', { willReadFrequently: true }); oc2.drawImage(im, 0, 0, cols, cols);
-      const px = oc2.getImageData(0, 0, cols, cols).data, lum = new Float32Array(cols * cols), bg = new Uint8Array(cols * cols), q = [];
-      for (let i = 0; i < cols * cols; i++) lum[i] = (px[i * 4] * 0.299 + px[i * 4 + 1] * 0.587 + px[i * 4 + 2] * 0.114) / 255;
-      for (let i = 0; i < cols; i++) q.push(i, (cols - 1) * cols + i, i * cols, i * cols + cols - 1);
-      while (q.length) { const k = q.pop(); if (bg[k] || lum[k] < 0.9) continue; bg[k] = 1; const x = k % cols, y = (k / cols) | 0; if (x > 0) q.push(k - 1); if (x < cols - 1) q.push(k + 1); if (y > 0) q.push(k - cols); if (y < cols - 1) q.push(k + cols); }
-      for (let k = 0; k < cols * cols; k++) if (!bg[k]) cells.push({ c: k % cols, r: (k / cols) | 0, b: 0.22 + 0.78 * Math.pow(lum[k], 0.9), d: Math.random() * 0.5, fx: rnd(-0.25, 0.25) * W, fy: rnd(-0.25, 0.25) * H });
-    };
-    const shatter = () => {
-      phase = 'fall'; const B = box(), cx = B.x0 + B.S / 2;
-      falling = cells.map(cl => { const [x, y] = spot(cl, B); return { x, y, vx: (x - cx) * rnd(0.2, 0.9) + rnd(-60, 60), vy: rnd(-220, 20), b: cl.b, s: B.pitch * 0.62 * (0.55 + 0.45 * cl.b) }; });
-      if (!mobile) for (let i = 0; i < D.drift; i++) // the faint snow that stays for the rest of the page
-        drift.push({ x: rnd(0, W), y: rnd(-H * 1.2, -10), vy: rnd(14, 42), sway: rnd(0, 6.28), s: rnd(1.2, 2.8), a: D.driftAlpha * rnd(0.45, 1), red: Math.random() < 0.12, z: rnd(0.3, 1) });
-      setTimeout(() => { const d = onDone; onDone = null; d && d(); }, (D.revealAfter || 0.6) * 1000);
-    };
-    const frame = () => {
-      const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now;
-      const sy = window.scrollY, dy = sy - lastY; lastY = sy;
-      if (phase === 'form') { f = Math.min(1, f + dt / (D.formSecs || 2.4)); if (f >= 1) { hold += dt; if (hold >= (D.hold || 0.5)) shatter(); } }
-      if (phase === 'idle' && !drift.length) return;
-      if (phase === 'fall' && falling.length && falling.every(d => d.dead)) { falling = []; phase = 'done'; cv.style.zIndex = '80'; } // back under the page chrome
-      if (phase === 'done' && !drift.length) { if (!blank) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); blank = true; } return; }
-      blank = false;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      if (phase === 'form') { // assemble: each dot glides into place on its own delay
-        const B = box(); ctx.fillStyle = '#F2F2F2';
-        for (const cl of cells) {
-          const t = ease(clamp01((f - cl.d) / 0.5)); if (t <= 0.01) continue;
-          const [tx, ty] = spot(cl, B), s = B.pitch * 0.62 * (0.55 + 0.45 * cl.b);
-          ctx.globalAlpha = cl.b * t;
-          ctx.fillRect(tx + cl.fx * (1 - t) - s / 2, ty + cl.fy * (1 - t) - s / 2, s, s);
-        }
-      }
-      if (phase === 'fall') { // gravity takes the broken portrait off the bottom of the screen
-        ctx.fillStyle = '#F2F2F2';
-        for (const d of falling) {
-          if (d.dead) continue;
-          d.vy += 1100 * dt; d.vx *= 0.995; d.x += d.vx * dt; d.y += d.vy * dt - dy; d.b *= 0.992;
-          if (d.y > H + 20 || d.b < 0.02) { d.dead = true; continue; }
-          ctx.globalAlpha = d.b; ctx.fillRect(d.x - d.s / 2, d.y - d.s / 2, d.s, d.s);
-        }
-      }
-      for (const d of drift) { // slow, faint fall that keeps going down the page; scrolling nudges it (parallax)
-        d.y += d.vy * dt - dy * 0.12 * d.z; d.sway += dt * 0.8;
-        if (d.y > H + 10) { d.y = -10; d.x = rnd(0, W); } else if (d.y < -H * 1.3) d.y = H + 5;
-        ctx.globalAlpha = d.a * (d.y < 0 ? 0 : 1); ctx.fillStyle = d.red ? '#E1301C' : '#F2F2F2';
-        ctx.fillRect(d.x + Math.sin(d.sway) * 6 * d.z - d.s / 2, d.y, d.s, d.s);
-      }
-      ctx.globalAlpha = 1;
-    };
-    size();
-    const im = new Image(), ready = new Promise(r => { im.onload = () => { if (this.alive !== false) sample(im); r(); }; im.onerror = r; setTimeout(r, 3000); });
-    im.src = D.image;
-    this.playDots = done => ready.then(() => {
-      if (!cells.length) return done();
-      onDone = done; phase = 'form'; f = 0; hold = 0; last = performance.now();
-      cv.style.zIndex = '201'; // above the loader while it plays
-    });
-    this.onDotsResize = size; window.addEventListener('resize', size);
-    this.dotsTick = frame; g.ticker.add(frame);
   }
 
   // ═══ HERO SCROLL: title parallax + photo push-in + shader signal warp → CRT switch-off
@@ -748,49 +617,39 @@ class Component extends DCLogic {
     if (portalOn) {
       this.measureO(oChar, title, screen);
       ST.addEventListener('refreshInit', () => { if ((this.heroP || 0) < 0.001) this.measureO(oChar, title, screen); });
-      // re-trace the O once its webfont is really in: traced with a fallback font, the hole comes out too small (dark ring inside the O)
-      if (document.fonts) {
-        const cs = getComputedStyle(oChar), remeasure = () => { if ((this.heroP || 0) < 0.001) this.measureO(oChar, title, screen); };
-        document.fonts.load(`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`, 'O').then(remeasure, () => {});
-        document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', remeasure);
-      }
       const others = this.$$('char').filter(c => c !== oChar);
       tl.to(others, { opacity: 0, yPercent: 30, duration: 0.16, stagger: { each: 0.008, from: 'center' } }, 0.03)
         .to(title, { scale: () => this.oS, duration: 0.6, ease: 'expo.in' }, 0.08)
-        .to(oChar, { opacity: 0, duration: 0.15, ease: 'power1.inOut' }, 0.5) // gradual, so the ring melts away instead of popping
+        .to(oChar, { opacity: 0, duration: 0.06 }, 0.6)
         .fromTo(portal, { opacity: 0 }, { opacity: 1, duration: 0.08, immediateRender: false }, 0.05)
         .to(this.$('photo'), { opacity: 0.3, duration: 0.4 }, 0.15)
         .fromTo(pImg, { scale: 1.7 }, { scale: 1, force3D: false, duration: 0.56, ease: 'power2.out', immediateRender: false }, 0.08);
       // desktop only: push on into his eye. Mobile goes straight from the open O into About.
-      // The eye glides to the centre of the screen as it zooms, and the zoom finishes (0.64→0.92) before About rises over it.
-      if (!this.state.mobile) tl.fromTo(this.$('portalEye'), { scale: 1, x: 0, y: 0 }, {
-        scale: () => PT.eyeZoom || 7, x: () => window.innerWidth / 2 - (this.eyeXY ? this.eyeXY[0] : window.innerWidth / 2),
-        y: () => window.innerHeight / 2 - (this.eyeXY ? this.eyeXY[1] : window.innerHeight / 2),
-        force3D: false, duration: 0.28, ease: 'power2.inOut', immediateRender: false }, 0.64);
+      // no eye zoom: the portrait flips to inverted colours and the name floods the screen in sliding rows
+      const pRows = this.$$('portalRow');
+      tl.fromTo(pImg, { filter: 'invert(0)' }, { filter: 'invert(1)', duration: 0.12, immediateRender: false }, 0.64)
+        .fromTo(portal, { backgroundColor: '#FFFFFF' }, { backgroundColor: '#000000', duration: 0.12, immediateRender: false }, 0.64)
+        .fromTo(this.$('portalWords'), { opacity: 0 }, { opacity: 1, duration: 0.1, immediateRender: false }, 0.68)
+        .fromTo(pRows, { y: () => -window.innerHeight * 0.75 }, { y: 0, force3D: true, duration: 0.32, ease: 'power2.out', immediateRender: false }, 0.68);
       const paint = () => {
         const k = g.getProperty(title, 'scaleX') || 1, O = this.oGeo; if (!O || !O.mask) return;
         const full = k * Math.min(O.rx, O.ry) > O.cover, st = portal.style;
-        let img = full ? 'none' : 'url(' + O.mask + ')', size = `${(O.w * k).toFixed(1)}px ${(O.h * k).toFixed(1)}px`, pos = `${(O.cx - O.gx * k).toFixed(1)}px ${(O.cy - O.gy * k).toFixed(1)}px`;
-        // once the hole is big, swap the pixel mask for a smooth ellipse (the raster would show stair-steps). It's a touch
-        // larger than the counter so its edge hides under the O's ink until the letter fades, and it has a soft rim.
-        // As the O letter fades, the window keeps widening with a soft vignette rim, so no hard ring is left behind.
-        const fadeO = k > 4 ? 1 - (+g.getProperty(oChar, 'opacity') || 0) : 0;
-        oChar.style.filter = fadeO > 0.01 ? `blur(${(fadeO * 2.5).toFixed(2)}px)` : ''; // the fading letter's inner edge dissolves instead of drawing a line across his face
-        if (!full && k > 4) {
-          const grow = 1.1 + fadeO * 1.7;
-          const ex = (O.rx * k * grow).toFixed(1), ey = (O.ry * k * grow).toFixed(1), soft = (94 - fadeO * 30).toFixed(1);
-          img = `radial-gradient(${ex}px ${ey}px at ${O.cx.toFixed(1)}px ${O.cy.toFixed(1)}px, #000 ${soft}%, transparent 100%)`; size = '100% 100%'; pos = '0 0';
-        }
+        // once the O covers the screen the mask is off: stop rewriting it every frame so the name and portrait don't repaint
+        if (full) { if (this.maskOff) return; this.maskOff = true; st.webkitMaskImage = st.maskImage = 'none'; return; }
+        this.maskOff = false;
+        const img = 'url(' + O.mask + ')', size = `${(O.w * k).toFixed(1)}px ${(O.h * k).toFixed(1)}px`, pos = `${(O.cx - O.gx * k).toFixed(1)}px ${(O.cy - O.gy * k).toFixed(1)}px`;
         st.webkitMaskImage = st.maskImage = img; st.webkitMaskSize = st.maskSize = size; st.webkitMaskPosition = st.maskPosition = pos;
-        // the O's red RGB-split shadow would scale into a big red ring across his face: drop it while the O grows
-        if (k > 1.15) { if (oChar.dataset.rgb === undefined) { oChar.dataset.rgb = oChar.style.textShadow; oChar.style.textShadow = 'none'; } }
-        else if (oChar.dataset.rgb !== undefined) { oChar.style.textShadow = oChar.dataset.rgb; delete oChar.dataset.rgb; }
       };
       tl.eventCallback('onUpdate', paint);
-      // ScrollTrigger.refresh() rewinds tl to measure and then restores it silently, leaving the mask at its start size
-      // (a dark ring inside the O) — so repaint after every refresh and on each scroll update too.
-      this.portalPaint = paint;
-      ST.addEventListener('refresh', paint);
+      // hold: the name stays on the inverted portrait for a stretch of scroll before the hero lets go
+      tl.to({}, { duration: 0.3 }, 1);
+      // exit: the opened O and the name stretch downward (no closing) while About rises over them, so there is no gap
+      tl.to(portal, { scaleY: 1.9, transformOrigin: '50% 0%', force3D: true, duration: 0.4, ease: 'power2.in' }, 1.3)
+        // the name stretches down as it goes: SOLOMON drips the furthest, BENJAMIN pulls a little, and both keep fading
+        // out; About (with its soft top edge) rises over the drip, so it never sits on About's text
+        .to(this.$('pSol'), { scaleY: 3.4, transformOrigin: '50% 8%', duration: 0.45, ease: 'power1.in' }, 0.98)
+        .to(this.$('pBen'), { scaleY: 1.35, transformOrigin: '50% 10%', duration: 0.45, ease: 'power1.in' }, 0.98)
+        .to(this.$('portalWords'), { opacity: 0, duration: 0.42, ease: 'power2.in' }, 1.2);
     } else {
       tl.to(lines[0] || {}, { xPercent: -16, duration: 0.7 }, 0)
         .to(lines[1] || {}, { xPercent: 16, duration: 0.7 }, 0)
@@ -812,7 +671,6 @@ class Component extends DCLogic {
       onUpdate: self => {
         const p = self.progress;
         this.heroP = p;
-        this.portalPaint && this.portalPaint();
         this.waveAmp = 1 + p * 3.5;
         const w = warpOn ? sstep(0.32, 0.82, p) : 0;
         this.heroWarp = w;
@@ -866,6 +724,42 @@ class Component extends DCLogic {
         });
       });
 
+      // statement ("In his words"): scroll-scrubbed read-along. Every word of both paragraphs and the signature
+      // lifts out of a dim blur in reading order and is fully revealed before the block leaves the reading zone;
+      // accent words land with their own move (marker slaps in, serif swings upright, neon flickers on, glitch jitters).
+      const stmt = this.$('statement');
+      if (stmt) {
+        const sw = q('[data-lw]', stmt), sig = q('[data-stmt-sig]', stmt);
+        if (R) fade(stmt);
+        else {
+          const soft = mobile || !this.fxOn();
+          g.set(sw, { opacity: 0.12, y: '0.32em', force3D: false });
+          g.set(sig, { opacity: 0, y: 14 });
+          const stl = g.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: stmt, start: mobile ? 'top 85%' : 'top 78%', end: mobile ? 'bottom 72%' : 'bottom 64%', scrub: M.scrub, invalidateOnRefresh: true } });
+          const STEP = 0.09, D = 0.55;
+          sw.forEach((w, i) => {
+            const at = i * STEP, acc = w.getAttribute('data-acc');
+            stl.to(w, { opacity: 1, y: 0, force3D: false, duration: D, ease: 'power2.out' }, at);
+            if (acc === 'marker') stl.fromTo(w, { scale: 1.45, rotate: -11 }, { scale: 1, rotate: -3, duration: D * 1.1, ease: 'back.out(2.2)' }, at);
+            else if (acc === 'serif') stl.fromTo(w, { skewX: -14, color: HOT }, { skewX: 0, color: '#F2F2F2', duration: D * 1.3, ease: 'power3.out' }, at);
+            else if (acc === 'neon') stl.fromTo(w, { textShadow: '0 0 0px rgba(242,242,242,0)' }, { keyframes: [
+              { textShadow: '0 0 26px rgba(255,65,40,.95), 0 0 10px rgba(242,242,242,.8)', duration: D * 0.35 },
+              { textShadow: '0 0 0px rgba(242,242,242,0)', duration: D * 0.15 },
+              { textShadow: '0 0 30px rgba(255,65,40,.9), 0 0 12px rgba(242,242,242,.85)', duration: D * 0.25 },
+              { textShadow: '0 0 14px rgba(242,242,242,.35)', duration: D * 0.5 },
+            ] }, at);
+            else if (acc === 'glitch') stl.fromTo(w, { x: 0, textShadow: '0px 0 rgba(225,48,28,0), 0px 0 rgba(20,163,168,0)' }, { keyframes: [
+              { x: -6, textShadow: '-5px 0 rgba(225,48,28,.9), 4px 0 rgba(20,163,168,.8)', duration: D * 0.2 },
+              { x: 5, textShadow: '4px 0 rgba(225,48,28,.9), -3px 0 rgba(20,163,168,.8)', duration: D * 0.2 },
+              { x: -2, textShadow: '-2px 0 rgba(225,48,28,.6), 2px 0 rgba(20,163,168,.5)', duration: D * 0.2 },
+              { x: 0, textShadow: '0px 0 rgba(225,48,28,0), 0px 0 rgba(20,163,168,0)', duration: D * 0.4 },
+            ] }, at);
+          });
+          if (sig.length) stl.to(sig, { opacity: 1, y: 0, duration: D, ease: 'power2.out' }, sw.length * STEP + 0.1);
+          stl.to({}, { duration: 0.25 }); // short hold at the end so the finished statement rests before the scrub completes
+        }
+      }
+
       q('[data-lines]').forEach(p => {
         if (p.hasAttribute('data-wave')) return;
         if (R || mobile) return fade(p);
@@ -898,13 +792,131 @@ class Component extends DCLogic {
         g.fromTo(img, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: M.scrub } });
       });
 
-      const quote = this.$('quote');
-      if (quote) {
-        if (R) fade(quote);
-        else {
-          g.fromTo(q('[data-qw]', quote), { opacity: 0.12 }, { opacity: 1, ease: 'none', stagger: 0.12, scrollTrigger: { trigger: quote, start: 'top 82%', end: 'bottom 52%', scrub: M.scrub } });
-          g.fromTo(q('[data-qhl]', quote), { opacity: 0, y: 26, textShadow: '0 0 0px rgba(255,65,40,0)' }, { opacity: 1, y: 0, textShadow: '0 0 24px rgba(255,65,40,.55)', ease: 'none', scrollTrigger: { trigger: quote, start: 'top 56%', end: 'top 38%', scrub: M.scrub } });
-        }
+      // vinyl deck: drop the record on the platter; it spins up, the tonearm swings in, and when the needle lands
+      // the portrait box forms the About photo out of the quote and the bio.
+      const deckEl = this.$('deck');
+      if (deckEl) {
+        const stage = this.$('deckStage'), vin = this.$('vinyl'), spinEl = this.$('vinylSpin'), arm = this.$('tonearm'), led = this.$('deckLed'), glow = this.$('platterGlow'), hint = this.$('deckHint');
+        const T = SITE.about.deck, pt = this.portraitSetup(R);
+        cleanups.push(() => pt.destroy());
+        const POS = { onL: 0.04, onT: 0.08, restL: 0.56, restT: 0.16, play: 21, end: 27 };
+        const target = () => { const r = stage.getBoundingClientRect(); return { x: (POS.onL - POS.restL) * r.width, y: (POS.onT - POS.restT) * r.height, r: r.width * 0.21 }; };
+        const spin = { v: 0 }; let angle = 0, on = false, tl = null, drag = null, suppress = false;
+        const setHint = t => { if (hint) hint.textContent = t; };
+        const box = this.$('portrait'), bar = this.$('ptBar'), zBtn = this.$('ptZoom'), again = this.$('ptAgain');
+        // the deck sits on the poster: it fades away once the record spins, and comes back with Spin again
+        const showDeck = v => {
+          g.to(deckEl, { autoAlpha: v ? 1 : 0, scale: v ? 1 : 0.94, duration: R ? 0 : (v ? 0.45 : 0.7), ease: v ? 'power3.out' : 'power2.in', overwrite: true });
+          g.to(bar, { autoAlpha: v ? 0 : 1, duration: R ? 0 : 0.4, delay: v || R ? 0 : 1.2, overwrite: true });
+          box.classList.toggle('is-zoomed', false);
+        };
+        const setZoom = (k, fx, fy) => {
+          pt.zoom(k, fx, fy); const z = k > 1;
+          box.classList.toggle('is-zoomed', z); box.style.touchAction = z ? 'none' : 'manipulation';
+          zBtn.textContent = z ? T.zoomOut : T.zoomIn; zBtn.setAttribute('aria-pressed', String(z));
+        };
+        q('[data-groove]', vin).forEach(t => { const tp = t.firstElementChild, v = T.grooves && T.grooves[+t.getAttribute('data-groove')]; if (tp && v) tp.textContent = v; });
+        const zone = this.$('dropZone'), edge = this.$('dropEdge'), ztxt = this.$('dropText');
+        const zoneState = st => {
+          if (st === 'gone') return g.to(zone, { opacity: 0, scale: 0.92, duration: R ? 0 : 0.3, ease: 'power2.out', overwrite: true });
+          const hot = st === 'hot';
+          g.to(zone, { opacity: 1, scale: hot ? 1.04 : 1, duration: R ? 0 : 0.3, ease: 'power3.out', overwrite: true });
+          g.to(edge, { attr: { stroke: hot ? 'rgba(255,65,40,.95)' : 'rgba(242,242,242,.24)' }, duration: 0.2, overwrite: true });
+          g.to(ztxt, { color: hot ? '#F2F2F2' : '#6E6E6E', duration: 0.2, overwrite: true });
+        };
+        const tick = (t, dt) => { if (spin.v) { angle = (angle + spin.v * Math.min(dt, 64) / 1000) % 360; g.set(spinEl, { rotate: angle }); } };
+        g.ticker.add(tick);
+        const halt = () => {
+          on = false; tl && tl.kill();
+          vin.setAttribute('aria-pressed', 'false'); vin.setAttribute('aria-label', T.place);
+          g.to(arm, { rotate: 0, duration: R ? 0 : 0.6, ease: 'power2.inOut' });
+          g.to(spin, { v: 0, duration: R ? 0 : 0.9, ease: 'power2.out' });
+          g.to(led, { background: '#3a1410', boxShadow: 'inset 0 0 0 1px rgba(0,0,0,.6)', duration: 0.2 });
+          pt.clear(); setZoom(1); showDeck(true);
+          zoneState('idle'); setHint(T.idle);
+        };
+        const home = () => g.to(vin, { x: 0, y: 0, rotate: 0, scale: 1, duration: R ? 0 : 0.6, ease: 'power3.inOut' });
+        const play = () => {
+          on = true; tl && tl.kill();
+          vin.setAttribute('aria-pressed', 'true'); vin.setAttribute('aria-label', T.lift); setHint(T.playing);
+          const P = target(), d = R ? 0 : 1;
+          tl = g.timeline();
+          tl.to(vin, { x: P.x, y: P.y, rotate: 0, scale: 1, duration: 0.45 * d, ease: 'back.out(1.4)' })
+            .to(glow, { opacity: 0, duration: 0.3 }, 0)
+            .add(() => zoneState('gone'), 0)
+            .to(led, { background: '#FF4128', boxShadow: '0 0 10px rgba(255,65,40,.9), inset 0 0 0 1px rgba(0,0,0,.3)', duration: 0.15 }, 0.35 * d)
+            .to(spin, { v: R ? 0 : 200, duration: 0.9 * d, ease: 'power1.in' }, 0.4 * d)
+            .to(arm, { rotate: POS.play, duration: 0.8 * d, ease: 'power2.inOut' }, 0.45 * d)
+            .addLabel('needle', 1.3 * d)
+            .to(arm, { keyframes: [{ rotate: POS.play + 0.6, duration: 0.06 }, { rotate: POS.play, duration: 0.12 }] }, 'needle')
+            .add(() => pt.form(), 'needle+=0.1')
+            .add(() => showDeck(false), 'needle+=0.5')
+            .to(arm, { rotate: POS.end, duration: 18 * d, ease: 'none' }, 'needle+=0.2');
+        };
+        const near = () => { const P = target(); return Math.hypot(g.getProperty(vin, 'x') - P.x, g.getProperty(vin, 'y') - P.y) < P.r * 1.1; };
+        const down = e => {
+          if (e.button > 0) return;
+          drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, x: g.getProperty(vin, 'x'), y: g.getProperty(vin, 'y'), moved: false };
+          try { vin.setPointerCapture(e.pointerId); } catch (err) {}
+        };
+        const move = e => {
+          if (!drag || e.pointerId !== drag.id) return;
+          const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+          if (!drag.moved) {
+            if (Math.hypot(dx, dy) < 6) return;
+            drag.moved = true; if (on) halt();
+            g.killTweensOf(vin); g.to(vin, { scale: 1.05, rotate: 0, duration: 0.2, ease: 'power2.out' }); vin.style.cursor = 'grabbing';
+          }
+          g.set(vin, { x: drag.x + dx, y: drag.y + dy });
+          const n = near(); g.to(glow, { opacity: n ? 0.6 : 0, duration: 0.2, overwrite: true }); zoneState(n ? 'hot' : 'idle'); setHint(n ? T.drop : T.idle);
+        };
+        const up = e => {
+          if (!drag || e.pointerId !== drag.id) return;
+          const d = drag; drag = null; vin.style.cursor = 'grab';
+          if (!d.moved) return;
+          suppress = true; setTimeout(() => { suppress = false; }, 0);
+          g.to(glow, { opacity: 0, duration: 0.25 });
+          if (near()) play(); else { halt(); home(); }
+        };
+        const click = () => { if (suppress) return; if (on) { halt(); home(); } else play(); };
+        const enter = e => { if (e.pointerType === 'mouse' && !on && !drag) g.to(vin, { x: -10, rotate: -8, duration: 0.45, ease: 'power3.out' }); };
+        const leave = e => { if (e.pointerType === 'mouse' && !on && !drag) g.to(vin, { x: 0, rotate: 0, duration: 0.5, ease: 'power3.out' }); };
+        const resize = () => { if (on) { const P = target(); g.set(vin, { x: P.x, y: P.y }); } pt.resize(); if (!pt.zoomed) { box.classList.remove('is-zoomed'); box.style.touchAction = 'manipulation'; zBtn.textContent = T.zoomIn; zBtn.setAttribute('aria-pressed', 'false'); } };
+        // double-tap (or double-click) the formed poster to zoom in where you tapped; again to zoom out; drag to move around
+        let lastTap = null, pan = null;
+        const local = e => { const r = box.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+        const pDown = e => {
+          if (!on || e.target.closest('button')) return;
+          if (pt.zoomed) { pan = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: 0 }; try { box.setPointerCapture(e.pointerId); } catch (err) {} box.style.cursor = 'grabbing'; }
+        };
+        const pMove = e => { if (!pan || e.pointerId !== pan.id) return; const dx = e.clientX - pan.x, dy = e.clientY - pan.y; pan.x = e.clientX; pan.y = e.clientY; pan.moved += Math.abs(dx) + Math.abs(dy); pt.pan(dx, dy); };
+        const pUp = e => {
+          const p = pan; if (p && e.pointerId === p.id) { pan = null; box.style.cursor = ''; }
+          if (!on || e.target.closest('button') || (p && p.moved > 8)) return;
+          const now = performance.now(), [x, y] = local(e);
+          if (lastTap && now - lastTap.t < 320 && Math.hypot(x - lastTap.x, y - lastTap.y) < 40) { lastTap = null; setZoom(pt.zoomed ? 1 : 2.6, x, y); }
+          else lastTap = { t: now, x, y };
+        };
+        const zClick = () => setZoom(pt.zoomed ? 1 : 2.6);
+        const againClick = () => { halt(); home(); vin.focus({ preventScroll: true }); };
+        box.addEventListener('pointerdown', pDown); box.addEventListener('pointermove', pMove);
+        box.addEventListener('pointerup', pUp); box.addEventListener('pointercancel', pUp);
+        zBtn.addEventListener('click', zClick); again.addEventListener('click', againClick);
+        cleanups.push(() => {
+          box.removeEventListener('pointerdown', pDown); box.removeEventListener('pointermove', pMove);
+          box.removeEventListener('pointerup', pUp); box.removeEventListener('pointercancel', pUp);
+          zBtn.removeEventListener('click', zClick); again.removeEventListener('click', againClick);
+        });
+        vin.addEventListener('pointerdown', down); vin.addEventListener('pointermove', move);
+        vin.addEventListener('pointerup', up); vin.addEventListener('pointercancel', up);
+        vin.addEventListener('click', click); vin.addEventListener('pointerenter', enter); vin.addEventListener('pointerleave', leave);
+        window.addEventListener('resize', resize);
+        cleanups.push(() => {
+          g.ticker.remove(tick); tl && tl.kill();
+          ['pointerdown', down, 'pointermove', move, 'pointerup', up, 'pointercancel', up, 'click', click, 'pointerenter', enter, 'pointerleave', leave]
+            .reduce((a, v, k) => (k % 2 ? vin.removeEventListener(a, v) : 0, v), null);
+          window.removeEventListener('resize', resize);
+        });
       }
 
       if (!R) q('[data-band-row]').forEach((r, i) => g.fromTo(r, { xPercent: i % 2 ? -30 : 0 }, { xPercent: i % 2 ? 0 : -30, ease: 'none', scrollTrigger: { trigger: r.parentElement, start: 'top bottom', end: 'bottom top', scrub: M.scrub } }));
@@ -931,86 +943,19 @@ class Component extends DCLogic {
         cleanups.push(() => { o.v = n; set(); });
       });
 
-      // ── BEATBOX: globe zoom. Dotted Earth spins Bangalore to the front, camera dives into the pin, video opens out of it.
-      const stage = this.$('bbStage'), card = this.$('bbCard'), head = this.$('bbHead'), globe = this.$('bbGlobe');
-      if (stage && card && globe && !R && !mobile) {
-        const ctx = globe.getContext('2d'), css = getComputedStyle(document.documentElement);
-        const PAPER = css.getPropertyValue('--paper').trim() || '#F2F2F2', SIG = css.getPropertyValue('--signal-hot').trim() || '#FF4128';
-        const MONO = css.getPropertyValue('--f-mono').trim() || 'monospace';
-        const rad = Math.PI / 180, HOME = { lat: 12.97, lon: 77.59 }, clamp01 = x => Math.max(0, Math.min(1, x));
-        const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-        const toXYZ = (lat, lon) => [Math.cos(lat * rad) * Math.sin(lon * rad), Math.sin(lat * rad), Math.cos(lat * rad) * Math.cos(lon * rad)];
-        const hx = toXYZ(HOME.lat, HOME.lon);
-        const pts = []; // land-only dots (Natural Earth); dots near home glow
-        for (let i = 0; i < LAND.length; i += 2) {
-          const pt = toXYZ(LAND[i + 1], LAND[i]);
-          pts.push({ p: pt, hot: pt[0] * hx[0] + pt[1] * hx[1] + pt[2] * hx[2] > Math.cos(11 * rad) });
-        }
-        const coast = COAST.map(r => { const l = []; for (let i = 0; i < r.length; i += 2) l.push(toXYZ(r[i + 1], r[i])); return l; });
-        const india = INDIA.map(r => { const l = []; for (let i = 0; i < r.length; i += 2) l.push(toXYZ(r[i + 1], r[i])); return l; });
-        const grat = []; // graticule polylines every 30°
-        for (let la = -60; la <= 60; la += 30) { const l = []; for (let lo = 0; lo <= 360; lo += 6) l.push(toXYZ(la, lo)); grat.push(l); }
-        for (let lo = 0; lo < 360; lo += 30) { const l = []; for (let la = -90; la <= 90; la += 6) l.push(toXYZ(la, lo)); grat.push(l); }
-        const p = { v: 0 }; let W = 0, H = 0, dpr = 1, tick = 0;
-        const draw = () => {
-          const e = p.v, cx = W / 2, cy = H / 2;
-          const spin = ease(clamp01(e / 0.5)), dive = ease(clamp01((e - 0.32) / 0.5));
-          const yaw = -(HOME.lon - 150 * (1 - spin)) * rad, pitch = (HOME.lat + 18 * (1 - spin)) * rad;
-          const R = Math.min(W, H) * 0.34 * Math.pow(16, dive), fade = 1 - clamp01((e - 0.7) / 0.16);
-          const cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-          const proj = ([x, y, z]) => { const x1 = x * cyw + z * syw, z1 = -x * syw + z * cyw; return [cx + x1 * R, cy - (y * cp - z1 * sp) * R, y * sp + z1 * cp]; };
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          ctx.clearRect(0, 0, W, H);
-          if (fade <= 0) return;
-          ctx.globalAlpha = fade;
-          if (R < Math.max(W, H) * 1.5) { // atmosphere rim
-            const halo = ctx.createRadialGradient(cx, cy, R * 0.92, cx, cy, R * 1.25);
-            halo.addColorStop(0, 'rgba(225,48,28,.18)'); halo.addColorStop(1, 'rgba(225,48,28,0)');
-            ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(cx, cy, R * 1.25, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = 'rgba(242,242,242,.22)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
-          }
-          const lines = (ls, close) => ls.forEach(l => { ctx.beginPath(); let on = false; l.forEach(pt => { const [x, y, z] = proj(pt); if (z > 0) { on ? ctx.lineTo(x, y) : ctx.moveTo(x, y); on = true; } else on = false; }); if (close && on) { const [x, y, z] = proj(l[0]); if (z > 0) ctx.lineTo(x, y); } ctx.stroke(); });
-          ctx.strokeStyle = 'rgba(242,242,242,.07)'; ctx.lineWidth = 1; lines(grat);
-          ctx.strokeStyle = 'rgba(242,242,242,.55)'; ctx.lineWidth = Math.min(2, 0.8 + dive); ctx.lineJoin = 'round'; lines(coast, true);
-          const ib = clamp01((e - 0.12) / 0.2); // India border draws in as it turns to face us
-          if (ib > 0) {
-            ctx.globalAlpha = fade * ib * 0.14; ctx.fillStyle = SIG;
-            india.forEach(l => { ctx.beginPath(); let n = 0; l.forEach(pt => { const [x, y, z] = proj(pt); if (z > 0) { n++ ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } }); if (n > 2) ctx.fill(); });
-            ctx.globalAlpha = fade * ib; ctx.strokeStyle = SIG; ctx.lineWidth = Math.min(2.6, 1.2 + dive * 1.4); lines(india, true);
-            ctx.globalAlpha = fade;
-          }
-          const ds = Math.max(0.8, R / 260);
-          pts.forEach(({ p: pt, hot }) => {
-            const [x, y, z] = proj(pt);
-            if (z <= 0 || x < -20 || y < -20 || x > W + 20 || y > H + 20) return;
-            ctx.fillStyle = hot ? SIG : PAPER; ctx.globalAlpha = fade * (hot ? 0.95 : 0.2 + z * 0.5);
-            ctx.beginPath(); ctx.arc(x, y, (hot ? 1.7 : 1.1) * ds * (0.6 + z * 0.4), 0, Math.PI * 2); ctx.fill();
-          });
-          const [px, py, pz] = proj(hx); // home pin + pulse + label
-          if (pz > 0) {
-            const pulse = (tick % 1.6) / 1.6, lab = 1 - clamp01((e - 0.4) / 0.12);
-            ctx.globalAlpha = fade * (1 - pulse); ctx.strokeStyle = SIG; ctx.lineWidth = 1.5;
-            ctx.beginPath(); ctx.arc(px, py, 6 + pulse * 26, 0, Math.PI * 2); ctx.stroke();
-            ctx.globalAlpha = fade; ctx.fillStyle = SIG; ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill();
-            if (lab > 0) {
-              ctx.globalAlpha = fade * lab * clamp01(spin * 3 - 1.5); ctx.fillStyle = PAPER; ctx.font = `11px ${MONO}`;
-              ctx.fillText('BANGALORE · 12.97°N 77.59°E', px + 16, py - 12);
-            }
-          }
-          ctx.globalAlpha = 1;
-        };
-        const size = () => { dpr = Math.min(2, window.devicePixelRatio || 1); W = globe.clientWidth; H = globe.clientHeight; globe.width = W * dpr; globe.height = H * dpr; draw(); };
-        const pulseT = (t, dt) => { tick += dt / 1000; draw(); };
-        size();
-        window.addEventListener('resize', size);
-        g.timeline({ scrollTrigger: { trigger: stage, start: 'top top', end: 'bottom bottom', scrub: M.scrub,
-          onToggle: s => s.isActive ? g.ticker.add(pulseT) : g.ticker.remove(pulseT) } })
-          .fromTo(p, { v: 0 }, { v: 1, ease: 'none', duration: 1, onUpdate: draw }, 0)
-          .fromTo(head, { scale: 1, opacity: 1 }, { scale: 0.84, opacity: 0, ease: 'none', duration: 0.42 }, 0)
-          .fromTo(card, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, ease: 'power2.out', duration: 0.36 }, 0.64)
-          .fromTo(card.querySelector('img'), { scale: 1.35 }, { scale: 1, ease: 'power2.out', duration: 0.36 }, 0.64);
-        cleanups.push(() => { window.removeEventListener('resize', size); g.ticker.remove(pulseT); });
+      // seams: the outgoing section dims as it leaves while the next one rises into it
+      if (!R) {
+        const seq = ['about', 'dj', 'beatbox', 'gallery'].map(id => root.querySelector('#' + id)).filter(Boolean);
+        seq.forEach((sec, i) => {
+          if (sec.id !== 'dj' && sec.id !== 'about') g.fromTo(sec, { opacity: 1 }, { opacity: 0.28, ease: 'none', immediateRender: false, scrollTrigger: { trigger: sec, start: 'bottom 75%', end: 'bottom 10%', scrub: M.scrub } });
+          const nxt = seq[i + 1]; if (!nxt) return;
+          const lead = nxt.id === 'dj' ? this.$('djFg') : nxt.id === 'beatbox' ? null : nxt.querySelector('header'); // the Beatboxer's globe does its own entrance
+          if (lead) g.fromTo(lead, { y: mobile ? 50 : 110 }, { y: 0, ease: 'none', immediateRender: false, scrollTrigger: { trigger: nxt, start: 'top bottom', end: 'top 35%', scrub: M.scrub } });
+        });
       }
+
+      // bridge after the Gallery: globe -> vinyl -> camera eye -> flash into the Finale
+      { const off = this.bridgeSetup(R, mobile); cleanups.push(off); }
 
       q('ol').forEach(list => {
         const rows = q('[data-row]', list), lines = q('[data-rowline]', list);
@@ -1030,7 +975,7 @@ class Component extends DCLogic {
         g.fromTo(it, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: M.dur.base, ease: M.ease.out, delay: col * 0.08, scrollTrigger: st(it, { start: 'top 95%', toggleActions: 'play none none none' }), onComplete: () => g.set(it, { clearProps: 'transform,opacity' }) });
       });
 
-      // ── FINALE: camera flash on entry → full-bleed push-in → words fly in toward his pointing hand → orange duotone hit → power-off
+      // ── FINALE: (arrives out of the bridge's camera flash) full-bleed push-in → words fly in toward his pointing hand → orange duotone hit → power-off
       const fin = this.$('finale');
       if (false) {
         const img = this.$('finImg'), fw = q('[data-fw]', fin);
@@ -1038,16 +983,11 @@ class Component extends DCLogic {
         g.fromTo(fw, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: M.dur.base, ease: M.ease.out, stagger: 0.08, scrollTrigger: st(fin, { start: 'top 45%' }) });
       }
       if (fin && !R) {
-        const img = this.$('finImg'), fw = q('[data-fw]', fin), flash = this.$('finFlash'), tint = this.$('finTint'), lab = this.$('finLabel');
-        // camera flash fires the instant the section scrolls into view (photo is never hidden); replays after scrolling back above it
-        g.set(flash, { opacity: 0 });
-        ST.create({
-          trigger: fin, start: 'top 85%',
-          onEnter: () => g.timeline().set(flash, { opacity: 1 }).to(flash, { opacity: 0, duration: 0.7, ease: 'power2.out' }),
-          onLeaveBack: () => { g.killTweensOf(flash); g.set(flash, { opacity: 0 }); },
-        });
-        const ftl = g.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: fin, start: 'top top', end: 'bottom bottom', scrub: M.scrub } });
-        ftl.fromTo(img,{ scale: 1.55, xPercent: 6 }, { scale: 1.04, xPercent: -2, duration: 0.82 }, 0)
+        const scr = this.$('finScreen'), img = this.$('finImg'), fw = q('[data-fw]', fin), flash = this.$('finFlash'), tint = this.$('finTint'), lab = this.$('finLabel');
+        const camSpan = () => window.innerHeight * (mobile ? 2.2 : 2.6);
+        const ftl = g.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: fin, start: () => 'top+=' + camSpan() + ' top', end: 'bottom bottom', scrub: M.scrub } });
+        g.set(scr, { clipPath: 'none' }); g.set(flash, { opacity: 0 });
+        ftl.fromTo(img, { scale: 1.55, xPercent: 6 }, { scale: 1.04, xPercent: -2, duration: 0.82 }, 0)
           .fromTo(lab, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.1 }, 0.24)
           .fromTo(fw, { xPercent: () => (mobile ? -60 : -140), opacity: 0, skewX: -28, textShadow: () => this.splitRgb() },
             { xPercent: 0, opacity: 1, skewX: 0, textShadow: () => this.restRgb(), duration: 0.22, stagger: 0.07, ease: 'power3.out' }, 0.28)
@@ -1058,7 +998,18 @@ class Component extends DCLogic {
       // ── DJ STAGE: photo opens from a framed window to full-bleed on entry, drifts, and sinks back on exit
       const djSec = q('#dj')[0], djBg = this.$('djBg'), djImg = this.$('djImg'), djFg = this.$('djFg');
       if (djSec && djBg && !R) {
-        g.fromTo(djBg, { clipPath: mobile ? 'inset(4% 4% 4% 4%)' : 'inset(10% 9% 10% 9%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: djSec, start: 'top bottom', end: 'top 15%', scrub: M.scrub } });
+        // entrance: the DJ photo opens out of a disc in the middle of the screen, a red ring riding its edge
+        const ring = this.$('djRing'), iris = { r: 0 };
+        const setIris = () => {
+          const w = djSec.offsetWidth, h = djSec.offsetHeight, top = djSec.getBoundingClientRect().top, vt = Math.max(0, -top), vb = Math.min(h, window.innerHeight - top), cy = vb > vt ? (vt + vb) / 2 : h / 2;
+          const full = Math.hypot(w / 2, Math.max(cy, h - cy)), rr = 0.14 + iris.r * 0.86;
+          djBg.style.clipPath = `circle(${(rr * full).toFixed(1)}px at 50% ${cy.toFixed(1)}px)`;
+          if (ring) { const d = rr * full * 2; ring.style.top = cy.toFixed(1) + 'px'; ring.style.width = ring.style.height = d.toFixed(1) + 'px'; ring.style.opacity = (iris.r < 0.97 ? 1 - Math.max(0, iris.r - 0.55) / 0.42 : 0).toFixed(3); }
+        };
+        setIris();
+        g.to(iris, { r: 1, ease: 'power1.inOut', onUpdate: setIris, scrollTrigger: { trigger: djSec, start: 'top bottom', end: 'top 25%', scrub: true, onRefresh: setIris, onUpdate: setIris } });
+        if (djImg) g.fromTo(djImg, { rotate: -24 }, { rotate: 0, ease: 'power2.out', immediateRender: false, scrollTrigger: { trigger: djSec, start: 'top bottom', end: 'top 25%', scrub: true } });
+        cleanups.push(() => { djBg.style.clipPath = ''; if (ring) { ring.style.width = ring.style.height = '0'; ring.style.opacity = '0'; } });
         if (djImg) g.fromTo(djImg, { yPercent: -7, scale: 1.12 }, { yPercent: 7, scale: 1, ease: 'none', scrollTrigger: { trigger: djSec, start: 'top bottom', end: 'bottom top', scrub: M.scrub } });
         g.to(djBg, { opacity: 0.2, ease: 'none', scrollTrigger: { trigger: djSec, start: 'bottom 75%', end: 'bottom top', scrub: M.scrub } });
         if (djFg) g.to(djFg, { yPercent: -8, opacity: 0, ease: 'none', scrollTrigger: { trigger: djSec, start: 'bottom 45%', end: 'bottom 5%', scrub: M.scrub } });
@@ -1129,6 +1080,34 @@ class Component extends DCLogic {
     this.navShown = v;
     g.to(nav, { yPercent: v ? 0 : -110, duration: v ? 0.7 : 0.5, ease: v ? MOTION.ease.out : MOTION.ease.in, overwrite: 'auto' });
   }
+  // The thread: a red line down the left edge that fills as you go, with a playhead and the name of the section
+  // you're in, so the page reads as one track rather than separate blocks.
+  threadUpdate(y, max) {
+    const th = this.$('thread'); if (!th) return;
+    const g = window.gsap, vh = window.innerHeight, p = max > 0 ? Math.min(1, y / max) : 0;
+    if (!this.thr) {
+      const lab = this.$('threadLabel');
+      this.thr = { fill: g.quickSetter(this.$('threadFill'), 'scaleY'), head: g.quickSetter(this.$('threadHead'), 'y', 'px'), lab, labY: g.quickSetter(lab, 'y', 'px'), name: '', on: false };
+    }
+    const T = this.thr;
+    T.fill(p); T.head(p * vh); T.labY(Math.min(vh - 140, Math.max(16, p * vh + 14)));
+    const show = y > vh * 0.6 && !this.state.menuOpen;
+    if (show !== T.on) { T.on = show; g.to(th, { opacity: show ? 1 : 0, duration: 0.5, overwrite: true }); }
+    const root = this.rootRef.current; if (!root) return;
+    // section positions are measured once (and again after a resize), not on every scroll frame
+    if (!T.secs || T.vh !== vh || T.h !== document.documentElement.scrollHeight) {
+      T.vh = vh; T.h = document.documentElement.scrollHeight;
+      T.secs = [...root.querySelectorAll('[data-screen-label]')].map(el => { const r = el.getBoundingClientRect(); return { top: r.top + y, bot: r.bottom + y, raw: el.getAttribute('data-screen-label') }; });
+    }
+    const mid = y + vh * 0.5; let raw = '';
+    for (const sc of T.secs) if (sc.top <= mid && sc.bot > mid) raw = sc.raw;
+    const name = raw ? raw.replace(/^(\d+)\s+/, '$1 — ').replace('Hero', 'Intro') : '';
+    if (name && name !== T.name) {
+      T.name = name; T.lab.textContent = name;
+      if (!this.state.mobile && !this.reduced) g.fromTo(T.lab, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power2.out', overwrite: true });
+    }
+    const disp = this.state.mobile ? 'none' : ''; if (T.lab.style.display !== disp) T.lab.style.display = disp;
+  }
   setupChrome() {
     const g = window.gsap, prog = this.$('progress');
     const setP = g.quickSetter(prog, 'scaleX');
@@ -1137,6 +1116,7 @@ class Component extends DCLogic {
     const onScroll = y => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       setP(max > 0 ? Math.min(1, y / max) : 0);
+      this.threadUpdate(y, max);
       const dir = y - last; last = y;
       if (!this.introDone || this.state.menuOpen || this.state.lb) return;
       if (y < 120) this.showNav(true);
@@ -1447,6 +1427,355 @@ class Component extends DCLogic {
     }
   }
   // ═══ DROP A BEAT: pads → sound + pad flash + meter spike + screen glitch
+  // Bridge between the Gallery and the Finale, on one pinned canvas: a lit dot-matrix globe (graticule, glowing red
+  // city points, a dashed orbit with a red satellite, star field, red atmosphere) turns as you scroll; its glow builds
+  // and a soft flash carries you into the Finale.
+  bridgeSetup(R, mobile) {
+    const g = window.gsap, ST = window.ScrollTrigger, br = this.$('bridge'), cv = this.$('bridgeCanvas'), fl = this.$('bridgeFlash'), fin = this.$('finale');
+    if (!g || !ST || !cv || !br || !fin) return () => {};
+    if (R) { if (fl) fl.style.opacity = '0'; return () => {}; }
+    const ctx = cv.getContext('2d'), raw = atob(LAND_B64), MW = 240, MH = 120, D2R = Math.PI / 180, TAU = Math.PI * 2;
+    const dots = [];
+    for (let j = 0; j < MH; j++) {
+      const lat = (90 - (j + 0.5) * 1.5) * D2R, step = Math.max(1, Math.round(1 / Math.max(0.18, Math.cos(lat))));
+      for (let i = (j % 2) * Math.floor(step / 2); i < MW; i += step) {
+        const n = j * MW + i; if (!((raw.charCodeAt(n >> 3) >> (n & 7)) & 1)) continue;
+        dots.push({ lon: (-180 + (i + 0.5) * 1.5) * D2R, cl: Math.cos(lat), sl: Math.sin(lat), red: Math.random() < 0.05, k: (lat / (Math.PI / 2)) * 0.5 + 0.5 });
+      }
+    }
+    const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    const TILT = 0.4, ct = Math.cos(TILT), st = Math.sin(TILT), LX = -0.45, LY = 0.5, LZ = 0.74;
+    const stars = Array.from({ length: mobile ? 70 : 150 }, () => ({ x: Math.random(), y: Math.random(), s: Math.random() < 0.15 ? 1.6 : 1, a: 0.12 + Math.random() * 0.35, tw: 0.5 + Math.random() * 2, ph: Math.random() * TAU, z: 0.3 + Math.random() }));
+    let W = 0, H = 0, dpr = 1, pT = 0, p = 0, vis = false, tA = 0, clock = 0;
+    const size = () => { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.max(1, Math.round(W * dpr)); cv.height = Math.max(1, Math.round(H * dpr)); };
+    size();
+    // the camera scene runs over the first part of the Finale's pin; at the end the shutter fires: a quick flash and,
+    // at its peak, the scene lifts away so the Finale photo is simply there. Scrolling back brings the camera back.
+    const span = () => window.innerHeight * (mobile ? 2.2 : 2.6);
+    let shot = false, ftw = null;
+    const fire = on => {
+      if (on === shot) return; shot = on; ftw && ftw.kill();
+      if (on) {
+        ftw = g.timeline()
+          .to(fl, { opacity: 0.95, duration: 0.07, ease: 'power2.in' })
+          .set(br, { opacity: 0 })
+          .to(fl, { opacity: 0, duration: 0.75, ease: 'power2.out' });
+      } else { g.set(fl, { opacity: 0 }); g.set(br, { opacity: 1 }); }
+    };
+    const trig = ST.create({ trigger: fin, start: 'top top', end: () => 'top+=' + span() + ' top', onUpdate: s => { pT = s.progress; fire(s.progress > 0.985); }, onLeave: () => fire(true), onLeaveBack: () => fire(false) });
+    const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => { vis = es[0].isIntersecting; }) : null;
+    if (io) io.observe(fin); else vis = true;
+    const draw = () => {
+      const intro = ss(0, 0.15, p), build = ss(0.72, 0.98, p);
+      const spin = tA + p * 5;
+      const R0 = Math.min(W, H) * (mobile ? 0.38 : 0.34), Rg = R0 * (0.92 + 0.08 * intro + 0.06 * build);
+      const cx = W / 2, cy = H / 2, sc = R0 / 300;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      // star field, drifting slightly with scroll
+      ctx.fillStyle = '#F2F2F2';
+      for (const s of stars) { ctx.globalAlpha = s.a * (0.55 + 0.45 * Math.sin(clock * s.tw + s.ph)); const y = (((s.y - p * 0.1 * s.z) % 1) + 1) % 1; ctx.fillRect(s.x * W, y * H, s.s, s.s); }
+      ctx.globalAlpha = 1;
+      // red atmosphere
+      const halo = ctx.createRadialGradient(cx, cy, Rg * 0.9, cx, cy, Rg * (1.9 + 0.6 * build));
+      halo.addColorStop(0, `rgba(225,48,28,${0.22 + 0.3 * build})`); halo.addColorStop(0.35, `rgba(225,48,28,${0.07 + 0.12 * build})`); halo.addColorStop(1, 'rgba(225,48,28,0)');
+      ctx.fillStyle = halo; ctx.fillRect(0, 0, W, H);
+      // dashed orbit with a red satellite (back half behind the globe, front half over it)
+      const orbit = front => {
+        const Rx = Rg * 1.38, Ry = Rg * 0.3;
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.32);
+        ctx.strokeStyle = `rgba(242,242,242,${front ? 0.2 : 0.1})`; ctx.lineWidth = 1; ctx.setLineDash([2, 6]);
+        ctx.beginPath(); ctx.ellipse(0, 0, Rx, Ry, 0, front ? 0 : Math.PI, front ? Math.PI : TAU); ctx.stroke(); ctx.setLineDash([]);
+        const a0 = clock * 0.5 + p * 4;
+        if ((Math.sin(a0) > 0) === front) {
+          const r = Math.max(2.5, 4 * sc);
+          for (let i = 8; i >= 0; i--) { const a = a0 - i * 0.04, x = Math.cos(a) * Rx, y = Math.sin(a) * Ry; ctx.globalAlpha = i ? 0.35 * (1 - i / 9) : 1; ctx.fillStyle = '#FF4128'; ctx.beginPath(); ctx.arc(x, y, i ? r * 0.5 : r, 0, TAU); ctx.fill(); }
+          const x = Math.cos(a0) * Rx, y = Math.sin(a0) * Ry, sg = ctx.createRadialGradient(x, y, 0, x, y, r * 5);
+          sg.addColorStop(0, 'rgba(255,65,40,.45)'); sg.addColorStop(1, 'rgba(255,65,40,0)');
+          ctx.globalAlpha = 1; ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(x, y, r * 5, 0, TAU); ctx.fill();
+        }
+        ctx.restore();
+      };
+      orbit(false);
+      // the sphere, lit from the upper left
+      const body = ctx.createRadialGradient(cx - Rg * 0.35, cy - Rg * 0.4, Rg * 0.05, cx, cy, Rg);
+      body.addColorStop(0, '#1c1c1c'); body.addColorStop(0.55, '#0d0d0d'); body.addColorStop(1, '#050505');
+      ctx.fillStyle = body; ctx.beginPath(); ctx.arc(cx, cy, Rg, 0, TAU); ctx.fill();
+      // graticule on the near side
+      const proj = (lat, lon) => { const cl = Math.cos(lat), lo = lon + spin, x3 = cl * Math.sin(lo), y3 = Math.sin(lat), z3 = cl * Math.cos(lo); return [cx + x3 * Rg, cy - (y3 * ct - z3 * st) * Rg, y3 * st + z3 * ct]; };
+      ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(242,242,242,.07)'; ctx.beginPath();
+      for (let mI = 0; mI < 12; mI++) { let pen = false; for (let l = -90; l <= 90; l += 4) { const [x, y, z] = proj(l * D2R, mI * TAU / 12); if (z > 0) { pen ? ctx.lineTo(x, y) : ctx.moveTo(x, y); pen = true; } else pen = false; } }
+      for (let l = -60; l <= 60; l += 30) { let pen = false; for (let a = 0; a <= 360; a += 4) { const [x, y, z] = proj(l * D2R, a * D2R); if (z > 0) { pen ? ctx.lineTo(x, y) : ctx.moveTo(x, y); pen = true; } else pen = false; } }
+      ctx.stroke();
+      // land dots: far side faint (see-through), near side lit; red city points pulse
+      const ds = Math.max(1.1, 2 * Math.min(sc, 1.6)), rx = [], ry = [], rs = [], ra = [];
+      ctx.fillStyle = '#F2F2F2';
+      for (const d of dots) {
+        const lo = d.lon + spin, x3 = d.cl * Math.sin(lo), y3 = d.sl, z3 = d.cl * Math.cos(lo);
+        const y2 = y3 * ct - z3 * st, z2 = y3 * st + z3 * ct, x = cx + x3 * Rg, y = cy - y2 * Rg;
+        let a, s;
+        if (z2 <= 0) { a = 0.08 * (1 + z2); s = ds * 0.5; if (a < 0.012) continue; }
+        else { const lit = Math.max(0, x3 * LX + y2 * LY + z2 * LZ); a = (0.22 + 0.78 * z2) * (0.45 + 0.55 * lit) * (0.85 + 0.15 * build); s = ds * (0.65 + 0.55 * z2); if (d.red) { rx.push(x); ry.push(y); rs.push(s); ra.push(a); continue; } }
+        ctx.globalAlpha = a; ctx.fillRect(x - s / 2, y - s / 2, s, s);
+      }
+      for (let i = 0; i < rx.length; i++) {
+        const pu = 0.6 + 0.4 * Math.sin(clock * 2.4 + i * 1.7);
+        ctx.fillStyle = '#FF4128'; ctx.globalAlpha = 0.18 * pu * ra[i]; ctx.beginPath(); ctx.arc(rx[i], ry[i], rs[i] * 2.8, 0, TAU); ctx.fill();
+        ctx.globalAlpha = Math.min(1, ra[i] * 1.3); ctx.beginPath(); ctx.arc(rx[i], ry[i], rs[i] * 0.75, 0, TAU); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      // rim light, edge line and a soft specular highlight
+      const rim = ctx.createRadialGradient(cx, cy, Rg * 0.82, cx, cy, Rg * 1.02);
+      rim.addColorStop(0, 'rgba(225,48,28,0)'); rim.addColorStop(0.85, `rgba(255,65,40,${0.12 + 0.25 * build})`); rim.addColorStop(1, 'rgba(255,65,40,0)');
+      ctx.fillStyle = rim; ctx.beginPath(); ctx.arc(cx, cy, Rg * 1.02, 0, TAU); ctx.fill();
+      ctx.strokeStyle = `rgba(242,242,242,${0.18 + 0.3 * build})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, cy, Rg, 0, TAU); ctx.stroke();
+      const spec = ctx.createRadialGradient(cx - Rg * 0.4, cy - Rg * 0.45, 0, cx - Rg * 0.4, cy - Rg * 0.45, Rg * 0.7);
+      spec.addColorStop(0, 'rgba(255,255,255,.07)'); spec.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = spec; ctx.beginPath(); ctx.arc(cx, cy, Rg, 0, TAU); ctx.fill();
+      orbit(true);
+      // light builds toward the flash into the Finale
+      if (build > 0) {
+        const wb = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * 0.8);
+        wb.addColorStop(0, `rgba(255,244,238,${0.35 * build * build})`); wb.addColorStop(1, 'rgba(255,244,238,0)');
+        ctx.fillStyle = wb; ctx.fillRect(0, 0, W, H);
+      }
+    };
+    const drawGone = () => {
+      const m = 0, lm = 0, eye = 1, open = 0, shut = 0, spin = 0, base = 0, cx = 0, cy = 0, rO = 0, rL = 0, rIn = 0, rOut = 0, sc = 0, BLADES = 0, face = {};
+      return;
+      // record body + grooves (fade as it turns into the lens)
+      const rec = m * (1 - eye);
+      if (m > 0) {
+        ctx.globalAlpha = m;
+        const body = ctx.createRadialGradient(cx, cy, rL, cx, cy, rO);
+        body.addColorStop(0, '#111'); body.addColorStop(0.92, '#0b0b0b'); body.addColorStop(0.97, '#2a2a2a'); body.addColorStop(1, '#0e0e0e');
+        ctx.fillStyle = body; ctx.beginPath(); ctx.arc(cx, cy, rO, 0, 7); ctx.fill();
+        ctx.globalAlpha = rec; ctx.lineWidth = 1;
+        for (let r = rIn * 0.96, i = 0; r < rOut * 1.02; r += Math.max(2.4, 3.2 * sc), i++) {
+          ctx.strokeStyle = i % 9 === 0 ? 'rgba(242,242,242,.09)' : 'rgba(242,242,242,.04)';
+          ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+      // land dots: globe -> rings, then they fade as the lens takes over
+      if (eye < 1) {
+        const ds = Math.max(1.2, 2.1 * Math.min(sc, 1.6)), rx = [], ry = [], rs = [], ra = [];
+        ctx.fillStyle = '#F2F2F2';
+        for (const d of dots) {
+          const lo = d.lon + spin, x3 = d.cl * Math.sin(lo), y3 = d.sl, z3 = d.cl * Math.cos(lo);
+          const y2 = y3 * ct - z3 * st, z2 = y3 * st + z3 * ct;
+          const mm = ss(0, 1, m * 1.7 - (1 - d.k) * 0.7);
+          const front = z2 > 0 ? 0.25 + 0.75 * z2 : 0;
+          const a = (front + ((d.red ? 1 : 0.8) - front) * mm) * (1 - eye); if (a < 0.03) continue;
+          const rr = rIn + (rOut - rIn) * d.k, sx0 = cx + x3 * base, sy0 = cy - y2 * base;
+          const x = sx0 + (cx + Math.sin(lo) * rr - sx0) * mm, y = sy0 + (cy - Math.cos(lo) * rr - sy0) * mm;
+          const s = ds * ((0.7 + 0.6 * Math.max(0, z2)) * (1 - mm) + 0.85 * mm);
+          if (d.red) { rx.push(x); ry.push(y); rs.push(s); ra.push(a); continue; }
+          ctx.globalAlpha = a; ctx.fillRect(x - s / 2, y - s / 2, s, s);
+        }
+        ctx.fillStyle = '#FF4128';
+        for (let i = 0; i < rx.length; i++) { ctx.globalAlpha = ra[i]; ctx.fillRect(rx[i] - rs[i] / 2, ry[i] - rs[i] / 2, rs[i] * 1.2, rs[i] * 1.2); }
+        ctx.globalAlpha = 1;
+      }
+      // camera eye: knurled barrel rings, dark glass with reflections, aperture blades
+      if (eye > 0) {
+        ctx.globalAlpha = eye;
+        // barrel: outer ring with knurling ticks that turn
+        ctx.fillStyle = '#151515'; ctx.beginPath(); ctx.arc(cx, cy, rO, 0, 7); ctx.arc(cx, cy, rO * 0.8, 0, 7, true); ctx.fill();
+        ctx.strokeStyle = 'rgba(242,242,242,.16)'; ctx.lineWidth = Math.max(1, 1.4 * sc);
+        for (let i = 0; i < 120; i++) { const a = i / 120 * TAU + spin * 0.3, c = Math.cos(a), s2 = Math.sin(a); ctx.beginPath(); ctx.moveTo(cx + c * rO * 0.86, cy + s2 * rO * 0.86); ctx.lineTo(cx + c * rO * 0.97, cy + s2 * rO * 0.97); ctx.stroke(); }
+        ctx.strokeStyle = 'rgba(242,242,242,.22)'; ctx.lineWidth = 1;
+        [1, 0.8, 0.72].forEach(f => { ctx.beginPath(); ctx.arc(cx, cy, rO * f, 0, 7); ctx.stroke(); });
+        // engraved ring text
+        ctx.save(); ctx.translate(cx, cy); ctx.fillStyle = 'rgba(242,242,242,.55)'; ctx.font = `500 ${Math.max(9, 11 * sc).toFixed(1)}px 'IBM Plex Mono', monospace`; ctx.textAlign = 'center';
+        const txt = 'BENJI BEATS · 1:1.4 · 35mm · LIVE LOUD LIMITLESS ·', rT = rO * 0.76;
+        for (let i = 0; i < txt.length; i++) { ctx.save(); ctx.rotate(-1.2 + i * 0.062); ctx.fillText(txt[i], 0, -rT); ctx.restore(); }
+        ctx.restore();
+        // glass
+        const rg = rO * 0.68, glass = ctx.createRadialGradient(cx - rg * 0.25, cy - rg * 0.3, rg * 0.05, cx, cy, rg);
+        glass.addColorStop(0, '#1d2a3a'); glass.addColorStop(0.45, '#0a1018'); glass.addColorStop(1, '#030304');
+        ctx.fillStyle = glass; ctx.beginPath(); ctx.arc(cx, cy, rg, 0, 7); ctx.fill();
+        // aperture blades: open as the eye arrives, snap shut for the shot
+        const ap = rg * (0.12 + 0.62 * open) * (1 - shut);
+        ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, rg, 0, 7); ctx.clip();
+        for (let i = 0; i < BLADES; i++) {
+          const a0 = i / BLADES * TAU + spin * 0.15 + (1 - open) * 0.5, a1 = a0 + TAU / BLADES;
+          ctx.fillStyle = i % 2 ? '#181818' : '#202020'; ctx.strokeStyle = 'rgba(242,242,242,.12)'; ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(a0) * ap, cy + Math.sin(a0) * ap);
+          ctx.lineTo(cx + Math.cos(a0 + 0.9) * rg * 1.2, cy + Math.sin(a0 + 0.9) * rg * 1.2);
+          ctx.lineTo(cx + Math.cos(a1 + 0.9) * rg * 1.2, cy + Math.sin(a1 + 0.9) * rg * 1.2);
+          ctx.lineTo(cx + Math.cos(a1) * ap, cy + Math.sin(a1) * ap);
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+        }
+        ctx.restore();
+        // red iris glint in the opening (the record's label, now the eye's pupil) and lens reflections
+        if (ap > 1) {
+          const pg = ctx.createRadialGradient(cx, cy, 0, cx, cy, ap);
+          pg.addColorStop(0, 'rgba(255,90,64,.9)'); pg.addColorStop(0.35, 'rgba(225,48,28,.55)'); pg.addColorStop(1, 'rgba(225,48,28,0)');
+          ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(cx, cy, ap, 0, 7); ctx.fill();
+        }
+        ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.beginPath(); ctx.ellipse(cx - rg * 0.32, cy - rg * 0.38, rg * 0.22, rg * 0.1, -0.6, 0, 7); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,.06)'; ctx.beginPath(); ctx.ellipse(cx + rg * 0.36, cy + rg * 0.42, rg * 0.12, rg * 0.05, -0.6, 0, 7); ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+      // sheen on the record
+      if (rec > 0 && ctx.createConicGradient) {
+        const sh = ctx.createConicGradient(-0.6, cx, cy);
+        sh.addColorStop(0, 'rgba(255,255,255,0)'); sh.addColorStop(0.07, 'rgba(255,255,255,.09)'); sh.addColorStop(0.15, 'rgba(255,255,255,0)');
+        sh.addColorStop(0.5, 'rgba(255,255,255,0)'); sh.addColorStop(0.57, 'rgba(255,255,255,.07)'); sh.addColorStop(0.65, 'rgba(255,255,255,0)'); sh.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.globalAlpha = rec; ctx.fillStyle = sh; ctx.beginPath(); ctx.arc(cx, cy, rO, 0, 7); ctx.arc(cx, cy, rL, 0, 7, true); ctx.fill(); ctx.globalAlpha = 1;
+      }
+      // centre label: a round photo of Benjamin, turning with the record (fades into the pupil as the lens forms)
+      if (lm > 0 && eye < 1) {
+        const lr = rL * 1.15 * lm;
+        ctx.save(); ctx.globalAlpha = 1 - eye;
+        ctx.beginPath(); ctx.arc(cx, cy, lr, 0, 7); ctx.fillStyle = '#E1301C'; ctx.fill();
+        if (face.complete && face.naturalWidth) {
+          ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, lr * 0.96, 0, 7); ctx.clip();
+          ctx.translate(cx, cy); ctx.rotate(spin);
+          const k = (lr * 2.3) / Math.min(face.naturalWidth, face.naturalHeight), iw = face.naturalWidth * k, ih = face.naturalHeight * k;
+          ctx.filter = 'grayscale(1) contrast(1.12)';
+          ctx.drawImage(face, -iw * 0.58, -ih * 0.47, iw, ih); // his face sits in the middle of the label
+          ctx.filter = 'none'; ctx.restore();
+        }
+        ctx.strokeStyle = '#E1301C'; ctx.lineWidth = Math.max(2, lr * 0.04); ctx.beginPath(); ctx.arc(cx, cy, lr * 0.98, 0, 7); ctx.stroke();
+        ctx.fillStyle = '#0A0A0A'; ctx.beginPath(); ctx.arc(cx, cy, Math.max(3, rL * 0.06 * lm), 0, 7); ctx.fill();
+        ctx.fillStyle = '#BDBDBD'; ctx.beginPath(); ctx.arc(cx, cy, Math.max(1.5, rL * 0.025 * lm), 0, 7); ctx.fill();
+        ctx.restore();
+      }
+    };
+    const frame = (time, dt) => {
+      if (!vis || shot) return;
+      const s = Math.min(dt, 64) / 1000;
+      p += (pT - p) * Math.min(1, s * 9);
+      clock += s; tA += s * 0.3;
+      draw();
+    };
+    g.ticker.add(frame);
+    const onResize = () => { size(); draw(); };
+    window.addEventListener('resize', onResize);
+    return () => { g.ticker.remove(frame); trig.kill(); ftw && ftw.kill(); io && io.disconnect(); window.removeEventListener('resize', onResize); if (fl) fl.style.opacity = '0'; br.style.opacity = ''; };
+  }
+  // Text portrait: the About photo drawn with the quote (display type, red) and the bio (mono), each letter
+  // coloured by the photo under it. form() flies every letter in to its place so the picture builds up; clear() lets it go.
+  portraitSetup(R) {
+    const box = this.$('portrait'), cv = this.$('portraitCanvas'), wait = this.$('portraitWait'), g = window.gsap;
+    const nop = { form() {}, clear() {}, resize() {}, destroy() {} };
+    if (!box || !cv || !g) return nop;
+    const ctx = cv.getContext('2d'), A = SITE.about, qt = A.quote;
+    const quote = (qt.before + ' ' + qt.highlight + qt.after).toUpperCase();
+    const body = A.bio.join(' ') + ' ✦ ';
+    const img = new Image(); img.decoding = 'async'; img.src = A.image;
+    let chars = [], W = 0, H = 0, dpr = 1, state = 'off', t = 0, dur = 0, built = false;
+    const Z = { k: 1, x: 0, y: 0 }; // zoom: scale and offset in box pixels
+    const lumAt = (data, w, h, x, y) => { const i = (Math.min(h - 1, Math.max(0, y | 0)) * w + Math.min(w - 1, Math.max(0, x | 0))) * 4; return (0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2]) / 255; };
+    const build = () => {
+      W = box.clientWidth; H = box.clientHeight; if (!W || !H || !img.complete || !img.naturalWidth) return false;
+      dpr = Math.min(2, window.devicePixelRatio || 1) * Z.k; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      // photo, cover-fit, sampled once
+      const sc = document.createElement('canvas'); sc.width = Math.round(W); sc.height = Math.round(H);
+      const sx = sc.getContext('2d'), k = Math.max(W / img.naturalWidth, H / img.naturalHeight), iw = img.naturalWidth * k, ih = img.naturalHeight * k;
+      const px = (W - iw) / 2, py = (H - ih) * 0.3; this.ptPhoto = [px, py, iw, ih];
+      sx.drawImage(img, px, py, iw, ih);
+      let data; try { data = sx.getImageData(0, 0, sc.width, sc.height).data; } catch (e) { data = null; }
+      const tone = (x, y) => { let l = data ? lumAt(data, sc.width, sc.height, x, y) : 0.6; l = Math.min(1, Math.max(0, (l - 0.04) / 0.55)); l = Math.pow(l, 0.85); return l; };
+      chars = [];
+      const pad = Math.max(10, W * 0.045);
+      // the quote, big, at the top
+      const qfs = W / 8.6, qlh = qfs * 0.98, qFont = `900 ${qfs.toFixed(2)}px Unbounded, sans-serif`;
+      ctx.font = qFont;
+      const lines = []; let cur = '';
+      quote.split(' ').forEach(w => { const tryL = cur ? cur + ' ' + w : w; if (ctx.measureText(tryL).width > W - pad * 2 && cur) { lines.push(cur); cur = w; } else cur = tryL; });
+      if (cur) lines.push(cur);
+      let y = pad + qfs * 0.82;
+      lines.forEach((ln, li) => {
+        let x = pad;
+        for (const c of ln) {
+          const cw = ctx.measureText(c).width, l = tone(x + cw / 2, y - qfs * 0.35);
+          if (c !== ' ') chars.push({ c, x, y, f: 0, col: `rgb(${Math.round(225 + 30 * l)},${Math.round(48 + 17 * l)},${Math.round(28 + 12 * l)})`, d: li * 0.18 + (x / W) * 0.35 });
+          x += cw;
+        }
+        y += qlh;
+      });
+      // the bio, dense mono, filling the rest of the box
+      const fs = Math.max(9, W / 42), bFont = `500 ${fs.toFixed(2)}px 'IBM Plex Mono', monospace`;
+      ctx.font = bFont;
+      const cw = ctx.measureText('M').width, lh = fs * 1.3, cols = Math.max(10, Math.floor((W - pad * 2) / cw));
+      const x0 = (W - cols * cw) / 2; let n = 0; y += lh * 0.35;
+      const top = y, span = H - pad - top;
+      for (; y < H - pad * 0.6; y += lh) {
+        for (let cI = 0; cI < cols; cI++, n++) {
+          const c = body[n % body.length]; if (c === ' ') continue;
+          const x = x0 + cI * cw, l = tone(x + cw / 2, y - fs * 0.35), v = Math.round(150 + 92 * l);
+          chars.push({ c, x, y, f: 1, col: `rgb(${v},${v},${v})`, d: 0.55 + ((y - top) / span) * 1.5 + Math.random() * 0.45 });
+        }
+      }
+      const spread = W * 0.22;
+      chars.forEach(ch => { ch.ox = (Math.random() - 0.5) * spread; ch.oy = (Math.random() - 0.5) * spread + spread * 0.35; ch.r = (Math.random() - 0.5) * 1.2; });
+      this.ptFonts = [qFont, bFont];
+      dur = chars.reduce((m, ch) => Math.max(m, ch.d), 0) + 0.8;
+      built = true; return true;
+    };
+    const draw = () => {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      if (state === 'off' && t <= 0) return;
+      // the photo itself develops underneath as the letters land, so he reads clearly
+      const dev = Math.min(1, t / Math.max(0.01, dur)), [px, py, iw, ih] = this.ptPhoto;
+      if (dev > 0) {
+        ctx.globalAlpha = 0.42 * dev * dev; ctx.filter = 'grayscale(1) contrast(1.2) brightness(.62)'; ctx.drawImage(img, px, py, iw, ih); ctx.filter = 'none';
+        const vg = ctx.createLinearGradient(0, 0, 0, H * 0.42); vg.addColorStop(0, 'rgba(5,5,5,.75)'); vg.addColorStop(1, 'rgba(5,5,5,0)');
+        ctx.globalAlpha = dev; ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H * 0.42); ctx.globalAlpha = 1;
+      }
+      ctx.textBaseline = 'alphabetic'; let font = -1;
+      for (const ch of chars) {
+        const p = Math.min(1, Math.max(0, (t - ch.d) / 0.75)); if (p <= 0) continue;
+        const e = 1 - Math.pow(1 - p, 4), u = 1 - e;
+        if (ch.f !== font) { font = ch.f; ctx.font = this.ptFonts[font]; }
+        ctx.globalAlpha = e; ctx.fillStyle = ch.col;
+        if (u < 0.002) ctx.fillText(ch.c, ch.x, ch.y);
+        else { ctx.save(); ctx.translate(ch.x + ch.ox * u, ch.y + ch.oy * u); ctx.rotate(ch.r * u); ctx.fillText(ch.c, 0, 0); ctx.restore(); }
+      }
+      ctx.globalAlpha = 1;
+      // red scan line riding down with the build
+      if (state === 'on' && t < dur) {
+        const sy = Math.min(1, t / (dur - 0.4)) * H, gr = ctx.createLinearGradient(0, sy - 40, 0, sy + 4);
+        gr.addColorStop(0, 'rgba(255,65,40,0)'); gr.addColorStop(0.85, 'rgba(255,65,40,.16)'); gr.addColorStop(1, 'rgba(255,65,40,.75)');
+        ctx.fillStyle = gr; ctx.fillRect(0, sy - 40, W, 44);
+      }
+    };
+    const tick = (time, dt) => {
+      if (state === 'on' && t < dur) { t = Math.min(dur, t + dt / 1000); draw(); }
+      else if (state === 'off' && t > 0) { t = Math.max(0, t - dt / 1000 * 3.2); draw(); }
+    };
+    g.ticker.add(tick);
+    const ready = () => (built || build());
+    const fontsReady = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('900 40px Unbounded'), document.fonts.load("500 12px 'IBM Plex Mono'")]).catch(() => {}) : Promise.resolve();
+    const go = () => {
+      fontsReady.then(() => {
+        if (state !== 'on') return;
+        if (!ready()) { img.onload = () => { if (state === 'on' && build()) go(); }; return; }
+        g.to(wait, { opacity: 0, duration: 0.3, overwrite: true });
+        if (R) { t = dur; draw(); }
+      });
+    };
+    // zoom: scale the canvas toward a point, then redraw it at that scale so the letters stay sharp
+    const place = () => { Z.x = Math.min(0, Math.max(W - W * Z.k, Z.x)); Z.y = Math.min(0, Math.max(H - H * Z.k, Z.y)); };
+    const sharpen = () => { if (!built) return; dpr = Math.min(2, window.devicePixelRatio || 1) * Math.min(Z.k, 3); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); draw(); };
+    const zoomTo = (k, fx, fy) => {
+      if (!W) return; const k0 = Z.k; Z.k = k;
+      Z.x = fx - (fx - Z.x) * (k / k0); Z.y = fy - (fy - Z.y) * (k / k0); place();
+      g.to(cv, { x: Z.x, y: Z.y, scale: Z.k, duration: R ? 0 : 0.45, ease: 'power3.inOut', overwrite: true, onComplete: sharpen });
+    };
+    return {
+      get zoomed() { return Z.k > 1; },
+      zoom(k, fx, fy) { zoomTo(k, fx == null ? W / 2 : fx, fy == null ? H * 0.25 : fy); },
+      pan(dx, dy) { if (Z.k <= 1) return; Z.x += dx; Z.y += dy; place(); g.set(cv, { x: Z.x, y: Z.y }); },
+      form() { state = 'on'; if (R) t = 0; go(); },
+      clear() { if (Z.k > 1) zoomTo(1, 0, 0); state = 'off'; if (R) { t = 0; draw(); } g.to(wait, { opacity: 1, duration: 0.4, delay: R ? 0 : 0.3, overwrite: true }); },
+      resize() { if (!built) return; const w = box.clientWidth, h = box.clientHeight; if (Math.abs(w - W) < 1 && Math.abs(h - H) < 1) return; Z.k = 1; Z.x = Z.y = 0; g.set(cv, { x: 0, y: 0, scale: 1 }); built = false; if (build()) { if (state === 'on') t = dur; draw(); } },
+      destroy() { g.ticker.remove(tick); state = 'off'; t = 0; g.set(cv, { clearProps: 'transform' }); if (W) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); } if (wait) wait.style.opacity = ''; },
+    };
+  }
   audioCtx() {
     const C = this.actx || (this.actx = new (window.AudioContext || window.webkitAudioContext)());
     if (C.state === 'suspended') C.resume();
@@ -1828,8 +2157,92 @@ class Component extends DCLogic {
       }
       ctx.strokeStyle = col; ctx.lineWidth = lw * d; ctx.shadowColor = HOT; ctx.shadowBlur = blur * d; ctx.stroke();
     };
+    const tap = u => Math.pow(Math.sin(u * Math.PI), 0.7) * Math.min(1, this.waveIn * 1.4);
+    const wy = (u, off) => mid + amp * tap(u) * (Math.sin(u * 22 + t * 6 + off) * 0.55 + Math.sin(u * 61 - t * 11) * 0.28 * env + Math.sin(u * 7 + t * 2) * 0.22);
+    // spectrum: mirrored bars pulse on the beat behind the trace
+    ctx.shadowBlur = 0;
+    const n = 84, bw = w / n;
+    for (let i = 0; i < n; i++) {
+      const u = (i + 0.5) / n, bh = amp * 1.15 * tap(u) * (0.2 + 0.8 * Math.abs(Math.sin(i * 1.7 + t * 7) * Math.cos(i * 0.31 - t * 3))) * (0.45 + env * 0.55) + d;
+      ctx.fillStyle = i % 7 === 3 ? 'rgba(225,48,28,.42)' : 'rgba(242,242,242,.09)';
+      ctx.fillRect(i * bw + bw * 0.3, mid - bh, bw * 0.4, bh * 2);
+    }
+    // beat ripples: rings burst from the centre on every kick
+    if (!this.reduced) {
+      const rr = beat * h * 0.9;
+      ctx.beginPath(); ctx.ellipse(w / 2, mid, rr * 2.2, rr * 0.5, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(225,48,28,${(0.5 * (1 - beat)).toFixed(3)})`; ctx.lineWidth = 1.5 * d; ctx.stroke();
+    }
     trace(0.9, 'rgba(242,242,242,.22)', 1, 0);
+    trace(-0.35, 'rgba(242,242,242,.35)', 1, 0);
     trace(0, RED, 2, 10 + 10 * Math.min(1, k));
+    // playhead: a hot dot rides the signal with a fading trail
+    const ph = (t * 0.18) % 1;
+    for (let j = 18; j >= 0; j--) {
+      const u = ph - j * 0.006; if (u <= 0.02 || u >= 0.98) continue;
+      ctx.beginPath(); ctx.arc(u * w, wy(u, 0), (j ? 2.4 * (1 - j / 19) : 4.5) * d, 0, Math.PI * 2);
+      ctx.fillStyle = j ? `rgba(255,65,40,${(0.6 * (1 - j / 19)).toFixed(3)})` : '#F2F2F2';
+      ctx.shadowColor = HOT; ctx.shadowBlur = j ? 0 : 18 * d; ctx.fill();
+    }
+    ctx.shadowBlur = 0;
+    // mixer: beatgrid scrolls under the signal, LED VU meters per channel, crossfader sweeping A to B
+    const fade = Math.min(1, this.waveIn * 1.4);
+    ctx.save(); ctx.globalAlpha = fade;
+    const bpx = w / 16, shift = this.reduced ? 0 : ((t / 0.46875) % 4) * bpx;
+    for (let i = -4; i < 21; i++) {
+      const x = i * bpx - shift; if (x < 0 || x > w) continue;
+      const bar = ((i % 4) + 4) % 4 === 0, gh = bar ? h * 0.36 : h * 0.1;
+      ctx.fillStyle = bar ? 'rgba(225,48,28,.5)' : 'rgba(242,242,242,.14)';
+      ctx.fillRect(x - (bar ? 1 : 0.5) * d, mid - gh, (bar ? 2 : 1) * d, gh * 2);
+    }
+    const xw = w * 0.16, xy = h * 0.9;
+    // LED meters lie flat beside the crossfader, filling outward from it
+    const segs = 14, sw = Math.max(5 * d, w * 0.009), sp = sw * 1.35, rh = 4 * d;
+    ctx.font = `500 ${10 * d}px 'IBM Plex Mono',monospace`; ctx.textAlign = 'center';
+    [[-1, 0], [1, 1]].forEach(([dir, ch]) => {
+      const x0 = w / 2 + dir * (xw / 2 + 28 * d);
+      for (let c = 0; c < 2; c++) {
+        const lvl = this.reduced ? 0.6 : Math.min(1, 0.25 + env * 0.6 + 0.15 * Math.abs(Math.sin(t * 5 + ch * 2 + c)) + vel * 0.3);
+        for (let s = 0; s < segs; s++) {
+          const on = (s + 1) / segs <= lvl, hot = s >= segs - 3;
+          ctx.fillStyle = on ? (hot ? RED : '#F2F2F2') : 'rgba(242,242,242,.08)';
+          ctx.shadowColor = HOT; ctx.shadowBlur = on && hot ? 8 * d : 0;
+          const sx = dir > 0 ? x0 + s * sp : x0 - s * sp - sw;
+          ctx.fillRect(sx, xy - rh - d + c * (rh + 2 * d), sw, rh);
+        }
+      }
+      ctx.shadowBlur = 0; ctx.fillStyle = 'rgba(242,242,242,.6)';
+      ctx.fillText(ch ? 'CH 2' : 'CH 1', x0 + dir * (segs * sp + 20 * d), xy + 4 * d);
+    });
+    const xp = this.reduced ? 0 : Math.sin(t * 0.9) * Math.min(1, 0.6 + env * 0.4);
+    ctx.fillStyle = 'rgba(242,242,242,.25)'; ctx.fillRect(w / 2 - xw / 2, xy - d, xw, 2 * d);
+    ctx.fillStyle = 'rgba(242,242,242,.6)';
+    ctx.fillText('A', w / 2 - xw / 2 - 12 * d, xy + 4 * d); ctx.fillText('B', w / 2 + xw / 2 + 12 * d, xy + 4 * d);
+    ctx.fillText('128 BPM', w / 2, xy - 12 * d);
+    const kx = w / 2 + xp * (xw / 2 - 8 * d);
+    ctx.fillStyle = '#F2F2F2'; ctx.fillRect(kx - 8 * d, xy - 6 * d, 16 * d, 12 * d);
+    ctx.fillStyle = RED; ctx.shadowColor = HOT; ctx.shadowBlur = 8 * d; ctx.fillRect(kx - d, xy - 6 * d, 2 * d, 12 * d); ctx.shadowBlur = 0;
+    ctx.restore();
+    if (false) [].forEach(([cx, dir], di) => {
+      const R = 0, spin = 0;
+      ctx.save(); ctx.globalAlpha = fade; ctx.translate(cx, mid);
+      ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(242,242,242,.55)'; ctx.lineWidth = 1.5 * d; ctx.stroke();
+      ctx.lineWidth = d;
+      for (let g = 0.46; g < 0.95; g += 0.07) { ctx.beginPath(); ctx.arc(0, 0, R * g, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(242,242,242,.1)'; ctx.stroke(); }
+      ctx.rotate(spin * dir + di * 1.3);
+      ctx.beginPath(); ctx.arc(0, 0, R * 0.34, 0, Math.PI * 2); ctx.fillStyle = 'rgba(225,48,28,.85)'; ctx.shadowColor = HOT; ctx.shadowBlur = (6 + 14 * env) * d; ctx.fill(); ctx.shadowBlur = 0;
+      ctx.beginPath(); ctx.moveTo(R * 0.4, 0); ctx.lineTo(R * 0.95, 0); ctx.strokeStyle = '#F2F2F2'; ctx.lineWidth = 2 * d; ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, 2.5 * d, 0, Math.PI * 2); ctx.fillStyle = '#F2F2F2'; ctx.fill();
+      ctx.restore();
+      ctx.save(); ctx.globalAlpha = fade;
+      const px = cx + dir * R * 1.02, py = mid - R * 0.92, sx = cx + dir * R * 0.5, sy = mid - R * 0.18 + Math.sin(t * 13 + di) * d;
+      ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, py + R * 0.35); ctx.lineTo(sx, sy); ctx.strokeStyle = 'rgba(242,242,242,.7)'; ctx.lineWidth = 2 * d; ctx.stroke();
+      ctx.beginPath(); ctx.arc(px, py, 5 * d, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = '#F2F2F2'; ctx.fillRect(sx - 3 * d, sy - 2 * d, 6 * d, 4 * d);
+      ctx.font = `500 ${10 * d}px 'IBM Plex Mono',monospace`; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(242,242,242,.6)';
+      ctx.fillText((di ? 'DECK B' : 'DECK A') + ' \u00B7 128 BPM', cx, mid + R + 16 * d);
+      ctx.restore();
+    });
   }
 
   setupAmbient() {
@@ -1940,6 +2353,8 @@ class Component extends DCLogic {
       },
       bbRows: SITE.beatbox.highlights.map((h, i) => ({ ...h, num: String(i + 1).padStart(2, '0') })),
       quoteWords,
+      siteBg: SITE.siteBg,
+      portraitAlt: 'Portrait of Benjamin Solomon formed from the words: ' + q.before + ' ' + q.highlight + q.after + ' ' + SITE.about.bio.join(' '),
       statementParas: SITE.about.statement.map((t, pi, all) => ({ words: words(t).map(w => {
         const key = w.toLowerCase().replace(/[^a-z]/g, '');
         const f = pi === all.length - 1 ? SITE.about.statementLastLine : SITE.about.statementAccents[key];
@@ -1963,16 +2378,19 @@ class Component extends DCLogic {
       ringCardW: this.ringW() + 'px',
       ringClips: SITE.beatbox.clips.map((c, i, a) => { const on = S.ring === i; return { title: c.title, thumb: `https://i.ytimg.com/vi/${c.youtubeId}/hqdefault.jpg`, tf: `rotateY(${(i * 360 / a.length).toFixed(2)}deg) translateZ(${this.ringR()}px)`, edge: on ? RED : 'rgba(242,242,242,.12)', glow: on ? '0 0 28px rgba(255,65,40,.55)' : 'none' }; }),
       finale: SITE.finale, finaleWords: words(SITE.finale.text),
-      finaleH: S.reduced ? '100svh' : (S.mobile ? '260vh' : '320vh'),
+      finaleH: S.reduced ? '100svh' : (S.mobile ? '480vh' : '580vh'), // camera scene (first 2.2-2.6 screens) + the finale
       footPull: S.reduced ? '0px' : '-30vh', // footer rises over the end of the finale — no black gap
       hasFrom: !!SITE.footer.from,
-      heroH: S.reduced ? '100vh' : (S.mobile ? '220vh' : '360vh'),
-      // About rises over the end of the hero (no blank gap). Desktop: only a short overlap, so the eye zoom is seen finishing first.
-      aboutPull: S.reduced ? '0px' : (S.mobile ? '-55vh' : '-18vh'),
+             heroH: S.reduced ? '100vh' : (S.mobile ? '340vh' : '520vh'),
+             aboutPull: S.reduced ? '0px' : (S.mobile ? '-56vh' : '-100vh'), // About rises over the last part of the eye zoom — no blank gap
       // mobile = "lite": no pinning, sections flow normally with simple fades
-      bbStageH: (S.reduced || S.mobile) ? 'auto' : '320vh', bbGlobeDisp: (S.reduced || S.mobile) ? 'none' : 'block',
-      bbSticky: (S.reduced || S.mobile) ? 'relative' : 'sticky',
-      bbInnerH: S.mobile ? 'auto' : '100svh',
+      bbStageH: 'auto',
+      bbSticky: 'relative',
+      bbInnerH: S.mobile ? 'auto' : '62svh',
+      bridgeDisp: S.reduced ? 'none' : 'block',
+      bbFxPos: S.mobile ? 'relative' : 'absolute', bbFxH: S.mobile ? 'auto' : '100%', bbFxAR: S.mobile ? '1 / 1' : 'auto',
+      bbPhPos: S.mobile ? 'relative' : 'absolute', bbPhRight: S.mobile ? 'auto' : 'max(var(--gutter), 6vw)', bbPhTop: S.mobile ? 'auto' : '12svh',
+      bbPhMargin: S.mobile ? '0 auto' : '0', bbPhW: S.mobile ? 'min(calc(100% - 2 * var(--gutter)), 520px)' : 'min(40vw, 57svh)', bbPhOp: S.reduced ? '1' : '0',
       bbGap: S.mobile ? '28px' : '0px', bbPad: S.mobile ? '40px 0 0' : '0px',
       bbHeadPos: S.mobile ? 'relative' : 'absolute', bbHeadTop: S.mobile ? 'auto' : '50%', bbHeadTf: S.mobile ? 'none' : 'translateY(-50%)',
       galMin: S.mobile ? '96px' : '160px',
