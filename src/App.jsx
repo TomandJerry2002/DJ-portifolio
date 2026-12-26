@@ -17,8 +17,6 @@ const SITE = {
     favicon: '/favicon.svg',
   },
   artist: { stageName: 'BENJAMIN SOLOMON', realName: 'Benjamin Solomon' },
-  // photo fixed behind the whole site (pos = which part of the photo stays in view)
-  siteBg: { image: IMG + 'photo-07.webp', pos: '50% 30%' },
   nav: [
     { label: 'About', href: '#about' }, { label: 'DJ', href: '#dj' },
     { label: 'Gallery', href: '#gallery' },
@@ -134,7 +132,6 @@ const SITE = {
     heading: 'Gallery',
     items: [
       { src: IMG + 'photo-01.webp', ratio: '3/4', alt: 'Performing in front of a giant LED screen, crowd filming on phones' },
-      { src: IMG + 'photo-07.webp', ratio: '4/5', alt: 'Profile portrait in smoke' },
       { src: IMG + 'photo-04.webp', ratio: '3/4', alt: 'At the decks from behind, backlit' },
       { src: IMG + 'hero.webp', ratio: '1/1', alt: 'Arm raised to a halo of stage light' },
       { src: IMG + 'photo-02.webp', ratio: '3/4', alt: 'Beatboxing into the mic in low light' },
@@ -2353,7 +2350,6 @@ class Component extends DCLogic {
       },
       bbRows: SITE.beatbox.highlights.map((h, i) => ({ ...h, num: String(i + 1).padStart(2, '0') })),
       quoteWords,
-      siteBg: SITE.siteBg,
       portraitAlt: 'Portrait of Benjamin Solomon formed from the words: ' + q.before + ' ' + q.highlight + q.after + ' ' + SITE.about.bio.join(' '),
       statementParas: SITE.about.statement.map((t, pi, all) => ({ words: words(t).map(w => {
         const key = w.toLowerCase().replace(/[^a-z]/g, '');

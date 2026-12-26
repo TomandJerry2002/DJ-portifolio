@@ -48,10 +48,7 @@ export default function View(v) {
           </div>
         </>
       ) : null}
-      <div data-bb="siteBg" aria-hidden="true" style={{"position": "fixed", "inset": "0", "zIndex": "0", "pointerEvents": "none", "overflow": "hidden", "background": "#0A0A0A"}}>
-        <img src={v.siteBg?.image} alt="" decoding="async" style={{"position": "absolute", "inset": "0", "width": "100%", "height": "100%", "objectFit": "cover", "objectPosition": v.siteBg?.pos, "filter": "grayscale(1) contrast(1.1) brightness(.8)"}} />
-        <span style={{"position": "absolute", "inset": "0", "background": "radial-gradient(ellipse 80% 70% at 55% 40%,rgba(10,10,10,0) 0%,rgba(10,10,10,.55) 100%)"}} />
-      </div>
+      <div data-bb="siteBg" aria-hidden="true" style={{"position": "fixed", "inset": "0", "zIndex": "0", "pointerEvents": "none", "background": "#0A0A0A"}} />
       <main id="main" tabIndex="-1" style={{"outline": "none", "position": "relative", "zIndex": "1"}}>
         <section id="top" data-bb="hero" data-screen-label="01 Hero" style={{"position": "relative", "height": v.heroH, "background": "var(--ink)"}}>
           <div style={{"position": "sticky", "top": "0", "height": "100svh", "overflow": "hidden"}}>
@@ -127,8 +124,8 @@ export default function View(v) {
             </div>
           </div>
         </section>
-        <section id="about" data-sec="" data-screen-label="02 About" style={{"position": "relative", "zIndex": "2", "marginTop": v.aboutPull, "background": "rgba(10,10,10,.68)", "padding": "var(--section-y) var(--gutter)"}}>
-          <span aria-hidden="true" style={{"position": "absolute", "left": "0", "right": "0", "bottom": "100%", "height": "min(45vh,420px)", "background": "linear-gradient(180deg,rgba(10,10,10,0) 0%,rgba(10,10,10,.4) 45%,rgba(10,10,10,.68) 100%)", "pointerEvents": "none"}} />
+        <section id="about" data-sec="" data-screen-label="02 About" style={{"position": "relative", "zIndex": "2", "marginTop": v.aboutPull, "background": "#0A0A0A", "padding": "var(--section-y) var(--gutter)"}}>
+          <span aria-hidden="true" style={{"position": "absolute", "left": "0", "right": "0", "bottom": "100%", "height": "min(45vh,420px)", "background": "linear-gradient(180deg,rgba(10,10,10,0) 0%,rgba(10,10,10,.6) 45%,#0A0A0A 100%)", "pointerEvents": "none"}} />
           <div style={{"maxWidth": "var(--max)", "margin": "0 auto", "display": "grid", "gap": "clamp(48px,7vw,104px)"}}>
             <header style={{"display": "grid", "gap": "18px"}}>
               <h2 data-split="" data-drift="" aria-label={v.H?.about?.text} style={{"margin": "0", "fontFamily": "var(--f-display)", "fontWeight": "900", "fontSize": "clamp(40px,7.5vw,120px)", "lineHeight": ".88", "letterSpacing": "-.045em", "textTransform": "uppercase", "textShadow": "var(--rgb)"}}>
